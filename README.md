@@ -5,7 +5,7 @@
 > Geliştirici: **@BY_SADRAZAM**
 
 [![Telegram](https://img.shields.io/badge/Telegram-%40SQL_VEYAT-26A5E4?logo=telegram&logoColor=white)](https://t.me/+CCJ6lpyYEgkxYmRk)
-[![GitHub](https://img.shields.io/badge/GitHub-SQL_VEYAT-181717?logo=github&logoColor=white)](https://github.com/thedark-sql-veyat/SQL_VEYAT)
+[![GitHub](https://img.shields.io/badge/GitHub-SQL_VEYAT-181717?logo=github&logoColor=white)](https://github.com/SQLVEYAT/SQL_VEYAT)
 
 ![screenshot](screenshot.jpg)
 
@@ -90,7 +90,7 @@ pkg install python git wget curl libjpeg-turbo zlib -y
 
 # 2. Proje klasörüne git (veya klonla)
 cd ~
-# git clone https://github.com/thedark-sql-veyat/SQL_VEYAT.git
+# git clone https://github.com/SQLVEYAT/SQL_VEYAT.git
 cd SQL_VEYAT
 
 # 3. Python bağımlılıklarını kur
