@@ -44,17 +44,43 @@ cp .env.example .env && nano .env
 
 ## Kullanım
 
-```bash
-# Ana menü
-./SQL_VEYAT_5.6.7
+### İlk Çalıştırma
 
-# RAT oturumuna doğrudan bağlan (kalıcı erişim)
-./SQL_VEYAT_5.6.7 -r session_xxx
+```bash
+# 1. En son sürümü indir (her zaman yap!)
+git pull
+
+# 2. Çalıştır
+bash SQL_VEYAT_5.6.7
 ```
 
-> **Not:** `python3 SQL_VEYAT.py` de çalışır ama repoda şifreli kaynaklar
-> (`.enc`) olduğundan `./SQL_VEYAT_5.6.7` launcher'ı her zaman doğru yolu
-> izler ve eski versiyon açılma sorununu önler.
+> **ÖNEMLİ:** Her zaman `bash SQL_VEYAT_5.6.7` ile çalıştırın.
+> `python3 SQL_VEYAT_5.6.7` veya `python3 SQL_VEYAT.py` yazmayın.
+
+### RAT Oturumu (Kalıcı Erişim)
+
+```bash
+# Belirli bir session'a doğrudan bağlan
+bash SQL_VEYAT_5.6.7 -r session_xxx
+```
+
+### Güncelleme (Yeni Sürüm Çıktığında)
+
+```bash
+# Mevcut klasördeyken:
+git pull
+
+# Eski önbelleği temizle (gerekirse):
+rm -rf __pycache__/
+
+# Tekrar çalıştır:
+bash SQL_VEYAT_5.6.7
+```
+
+> **Not:** Repoda kaynak dosyalar şifreli (`.enc`) olarak tutulur.
+> Launcher (`SQL_VEYAT_5.6.7`) otomatik olarak `loader.py` üzerinden
+> `.enc` dosyayı çözer ve bellekte çalıştırır. Siz sadece
+> `bash SQL_VEYAT_5.6.7` yazmanız yeterlidir.
 
 ---
 
