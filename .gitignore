@@ -1,0 +1,27 @@
+# V900.12.6 [4.1]: Gizli dosyalar
+.env
+.lisans.json
+sessions.json
+*.log
+__pycache__/
+*.pyc
+rat_exfil/
+sonuclar/
+proxies.json
+
+# AES-256 anahtar dosyası (asla repoya gitmesin)
+.aes256.key
+
+# Orijinal (şifrelenmemiş) kaynak dosyalar
+# loader.py ve loader.sh repoya girecek (istisna)
+*.py
+*.sh
+*.js
+!loader.py
+!loader.sh
+
+# Diğer gizli dizinler
+nmap_kismi/
+the-dark_extract/
+osint_reports/
+prompts/
