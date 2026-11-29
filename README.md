@@ -139,13 +139,15 @@ rm -rf __pycache__/
 ```
 
 ### `Permission denied` (SQL_VEYAT_5.6.7)
-**Sebep:** Launcher dosyasına execute izni yok.
+**Sebep:** Launcher dosyasına execute izni yok (git bazen `+x` iznini kaybeder).
 
 **Çözüm:**
 
 ```bash
 chmod +x SQL_VEYAT_5.6.7
 ./SQL_VEYAT_5.6.7
+# veya (chmod gerekmez)
+bash SQL_VEYAT_5.6.7
 ```
 
 ---

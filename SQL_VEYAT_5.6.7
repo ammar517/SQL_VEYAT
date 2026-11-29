@@ -1,19 +1,30 @@
 #!/usr/bin/env bash
 # SQL_VEYAT_5.6.7 — Launcher (Termux/VDS)
 # Kullanım:
-#   SQL_VEYAT_5.6.7                 → Ana menü
-#   SQL_VEYAT_5.6.7 -r session_xxx  → RAT oturumuna doğrudan bağlan (kalıcı erişim)
+#   ./SQL_VEYAT_5.6.7                 → Ana menü
+#   ./SQL_VEYAT_5.6.7 -r session_xxx  → RAT oturumuna doğrudan bağlan (kalıcı erişim)
 #
 # Örnek:
-#   SQL_VEYAT_5.6.7 -r session_8e4fe9f0-8afc-4b0a-ae03-9163d976c5f7
+#   ./SQL_VEYAT_5.6.7 -r session_8e4fe9f0-8afc-4b0a-ae03-9163d976c5f7
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR" || exit 1
 
+# Python bul
 if command -v python3 >/dev/null 2>&1; then
     PY="python3"
+elif command -v python >/dev/null 2>&1; then
+    PY="python"
 else
     PY="/data/data/com.termux/files/usr/bin/python3"
 fi
 
-exec "$PY" "$SCRIPT_DIR/SQL_VEYAT.py" "$@"
+# .env dosyasını yükle (varsa)
+if [ -f ".env" ]; then
+    set -a
+    . ./.env
+    set +a
+fi
+
+# loader.py ile .enc dosyayı çözüp çalıştır
+exec "$PY" "$SCRIPT_DIR/loader.py" "$SCRIPT_DIR/SQL_VEYAT.py.enc" "$@"
