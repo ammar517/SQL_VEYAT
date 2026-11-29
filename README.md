@@ -1,6 +1,6 @@
 # 🗄 SQL VEYAT v1.600.0
 
-> **BİRLEŞİK SQL VERİ ÇALMA SİSTEMİ** — Termux / Linux / VDS için 40+ modüllü, interaktif terminal tabanlı pentest ve OSINT aracı.
+> **İnteraktif Pentest & OSINT Terminal Aracı** — Termux / Linux / VDS için 40+ modüllü, tek hedef odaklı (single-target) penetrasyon testi ve açık kaynak istihbaratı aracı.
 >
 > Geliştirici: **@BY_SADRAZAM**
 
@@ -42,24 +42,26 @@ Güncellemeler, yeni modüller ve duyurular için Telegram kanalımıza katılı
 
 ## ✨ Özellikler
 
+SQL VEYAT, **yetkili (pentest) amaçlı** kullanılmak üzere tasarlanmış, tek hedefe odaklanan interaktif bir terminal aracıdır. Kullanıcı hedef URL/IP'yi kendisi girer; araç o hedef üzerinde tanımlı modülleri çalıştırır.
+
 | # | Modül | Açıklama |
 |---|-------|----------|
-| 1 | 🗄 SQL | SQL injection + veri çalma + kaynak kod indirme |
-| 2 | 💣 DDOS | Rate-limited yük testi + IP gizleme |
-| 3 | 📱 SMS | SMS bombardımanı + konum linki |
-| 4 | 🕵 OSİNT DOXBİN | OSINT + veri sızıntısı + AI analiz |
-| 5 | 📡 TELEGRAM OSİNT | Telegram kullanıcı keşfi |
-| 6 | 📍 KONUM BULMA | Konum bulma linki oluşturma |
-| 7 | 🔎 NMAP YAPAY ZEKA | NMAP tarama + AI zafiyet analizi |
-| 8 | 🤖 DANIŞMAN | AI danışman + strateji üretimi |
+| 1 | 🗄 SQL | SQL enjeksiyon tespiti + veri keşfi + kaynak kod toplama |
+| 2 | 💣 DDOS | Rate-limited yük testi + kaynak IP gizleme |
+| 3 | 📱 SMS | SMS bombardımanı + konum paylaşım linki |
+| 4 | 🕵 OSİNT DOXBİN | OSINT tarama + veri sızıntı analizi + AI |
+| 5 | 📡 TELEGRAM OSİNT | Telegram kullanıcı/kanal keşfi |
+| 6 | 📍 KONUM BULMA | Konum paylaşma linki oluşturma |
+| 7 | 🔎 NMAP YAPAY ZEKA | NMAP tarama + AI destekli zafiyet analizi |
+| 8 | 🤖 DANIŞMAN | AI danışman + pentest stratejisi üretimi |
 | 9 | 🧩 MODULE DATABASE | 101 modül + otomatik araç kurulumu |
-| 10 | 🐀 RAT SİSTEMİ | Pegasus + HAXRAT + Zero-Click RAT |
-| 11 | 🇹🇷 SORGU PANELİ | Türkiye API + e-devlet sorguları |
+| 10 | 🐀 RAT SİSTEMİ | Uzak erişim (RAT) — Pegasus / HAXRAT / Zero-Click |
+| 11 | 🇹🇷 SORGU PANELİ | Türkiye API + e-devlet sorgu paneli |
 | 12 | 🚨 OTOMATİK İHBAR | 112 ihbar + otomatik bildirim |
-| 13 | 📨 OTO REPORT | Şikayet bombardımanı |
-| 14 | 🎣 ZPHISHER | Zero-Click phishing |
-| 15 | 🤖 CODEX AI | Kod YZ + pentest asistanı |
-| 16 | 🕵 DOXBİN AI | Doxbin + AI analiz |
+| 13 | 📨 OTO REPORT | Otomatik rapor / şikayet oluşturma |
+| 14 | 🎣 ZPHISHER | Zero-Click phishing simülasyonu |
+| 15 | 🤖 CODEX AI | Kod analizi + pentest asistanı |
+| 16 | 🕵 DOXBİN AI | Doxbin + AI destekli analiz |
 | 17 | 📦 YENİ MODÜLLER (36+) | Evil-MDNS, Cobalt Strike, Hashcat, Cloudsploit, GitLeaks, vb. |
 | * | 🔑 LİSANS / ADMIN | Lisans yönetimi + admin panel |
 | 0 | 🚪 Çıkış | Programdan çık |
@@ -69,8 +71,8 @@ Güncellemeler, yeni modüller ve duyurular için Telegram kanalımıza katılı
 - 🎹 **Ok tuşu navigasyonu** veya 🔢 **sayı + Enter** — iki menü modu
 - 🌐 **Dil seçimi** (TR / EN)
 - 🎨 **Tema desteği** (`.tema.json`)
-- 🔐 **AES-256-CBC kaynak şifreleme** — `.enc` dosyalar + `loader.py`
-- 💾 **SQLite veritabanı** (`FBI_OSINT_BOT_V0.5.db`)
+- 🔐 **AES-256-CBC kaynak şifreleme** — `.enc` dosyalar + `loader.py` (anahtar repo dışında)
+- 💾 **SQLite veritabanı** (`FBI_OSINT_BOT_V0.5.db` — OSINT kayıt veritabanı)
 - 📊 **Otomatik raporlama** (`osint_reports/`, `sonuclar/`)
 - 📦 **19 araç otomatik kurulumu** (sqlmap, nmap, hashcat, ...)
 - 📱 **Termux uyumlu** — Android'de doğrudan çalışır
@@ -194,12 +196,12 @@ Kurulum `pkg`, `pip`, `git clone` ile otomatik yapılır; indirme boyutu ve logu
 
 ### 🔐 Şifreli Kaynak (AES-256) Modu
 
-Proje, kaynak dosyaları AES-256-CBC ile şifreleyip sadece `.enc` dosyalarını repo'ya commit eder.
+Kaynak dosyalar AES-256-CBC ile şifrelenir; repo'ya sadece `.enc` dosyaları commit edilir. Bu yapı **anahtar yönetimi** amaçlıdır — anahtar dosyası (` .aes256.key`) repo dışında tutulur, anahtar olmadan `.enc` dosyaları okunamaz.
 
 ```
 .aes256.key        → 32 bayt anahtar (repo'ya commit edilmez)
 *.py.enc           → Şifreli kaynak dosyaları
-loader.py / .sh    → Bellekte çöz ve çalıştır
+loader.py / .sh    → Anahtar ile çöz ve bellekte çalıştır
 ```
 
 **Kullanım:**
@@ -219,7 +221,7 @@ python3 encrypt_sources.py
 
 ### 🔁 Kalıcı Erişim (RAT)
 
-RAT oturumuna doğrudan bağlanmak için:
+RAT (Uzak Erişim) oturumuna doğrudan bağlanmak için:
 
 ```bash
 ./SQL_VEYAT_5.6.7 -r session_xxx
@@ -244,7 +246,7 @@ SQL_VEYAT/
 ├── motor.py                # Motor (tarama/analiz)
 ├── sifreleme.py            # Şifreleme yardımcıları
 ├── otomatik_kurulum.py     # 19 araç otomatik kurulumu
-├── detayli_kaynak.py       # Kaynak kod indirme (SQLi)
+├── detayli_kaynak.py       # Kaynak kod toplama (SQLi)
 ├── smart_validator.py      # Akıllı doğrulama / dedup
 ├── dogrulama.py            # Doğrulama
 ├── evidence_engine.py      # Kanıt motoru
@@ -273,7 +275,7 @@ SQL_VEYAT/
 ├── prompts/                # AI promptları
 ├── osint_reports/          # OSINT raporları (çıktı)
 ├── sonuclar/               # Tarama sonuçları (çıktı)
-├── FBI_OSINT_BOT_V0.5.db   # SQLite veritabanı
+├── FBI_OSINT_BOT_V0.5.db   # SQLite veritabanı (OSINT kayıtları)
 ├── .env.example            # Env şablonu
 ├── .gitignore
 ├── .lisans.json            # Lisans durumu
@@ -319,7 +321,7 @@ pkg install libjpeg-turbo zlib
 | `.tema.json` | Tema tercihi |
 | `.menu_mod.txt` | Menü navigasyon modu |
 | `.aes256.key` | AES-256 anahtar (32 bayt, repo dışı) |
-| `FBI_OSINT_BOT_V0.5.db` | SQLite veritabanı |
+| `FBI_OSINT_BOT_V0.5.db` | SQLite veritabanı (OSINT kayıtları) |
 
 ---
 
