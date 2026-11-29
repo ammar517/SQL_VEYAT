@@ -1,4 +1,4 @@
-# SQL VEYAT
+# SQL VEYAT v1.600.0
 
 ![screenshot](screenshot.jpg)
 
@@ -34,3 +34,11 @@ cp .env.example .env && nano .env
 
 python3 SQL_VEYAT.py
 ```
+
+---
+
+## Destek
+
+- **Telegram:** [t.me/+CCJ6lpyYEgkxYmRk](https://t.me/+CCJ6lpyYEgkxYmRk)
+- **E-posta:** [sql.veyat@gmail.com](mailto:sql.veyat@gmail.com)
+- **Geliştirici:** @BY_SADRAZAM
