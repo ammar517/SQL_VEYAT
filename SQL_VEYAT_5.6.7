@@ -26,5 +26,28 @@ if [ -f ".env" ]; then
     set +a
 fi
 
-# loader.py ile .enc dosyayı çözüp çalıştır
-exec "$PY" "$SCRIPT_DIR/loader.py" "$SCRIPT_DIR/SQL_VEYAT.py.enc" "$@"
+# Hedef dosyayı bul: .enc (şifreli) veya .py (açık)
+ENC_FILE="$SCRIPT_DIR/SQL_VEYAT.py.enc"
+PY_FILE="$SCRIPT_DIR/SQL_VEYAT.py"
+
+if [ -f "$ENC_FILE" ]; then
+    # Şifreli dosya var → loader.py ile çözüp çalıştır
+    if [ ! -f "$SCRIPT_DIR/loader.py" ]; then
+        echo "[HATA] loader.py bulunamadı: $SCRIPT_DIR/loader.py" >&2
+        echo "Çözüm: git pull yapın veya loader.py dosyasını repo köküne kopyalayın." >&2
+        exit 1
+    fi
+    if [ ! -f "$SCRIPT_DIR/.aes256.key" ]; then
+        echo "[HATA] .aes256.key anahtar dosyası bulunamadı." >&2
+        echo "Çözüm: .aes256.key dosyasını repo köküne kopyalayın." >&2
+        exit 1
+    fi
+    exec "$PY" "$SCRIPT_DIR/loader.py" "$ENC_FILE" "$@"
+elif [ -f "$PY_FILE" ]; then
+    # Açık dosya var → doğrudan çalıştır
+    exec "$PY" "$PY_FILE" "$@"
+else
+    echo "[HATA] Ne SQL_VEYAT.py.enc ne de SQL_VEYAT.py bulundu." >&2
+    echo "Çözüm: git pull yapın, dosyalar eksik olabilir." >&2
+    exit 1
+fi
