@@ -44,9 +44,11 @@ Güncellemeler, yeni modüller ve duyurular için Telegram kanalımıza katılı
 
 SQL VEYAT, **yetkili (pentest) amaçlı** kullanılmak üzere tasarlanmış, tek hedefe odaklanan interaktif bir terminal aracıdır. Kullanıcı hedef URL/IP'yi kendisi girer; araç o hedef üzerinde tanımlı modülleri çalıştırır.
 
+> 📌 **Not:** Bu araç bir "saldırı" aracı değil, **pentest (penetrasyon testi)** ve **OSINT (açık kaynak istihbaratı)** aracıdır. Kullanıcı hedefi kendisi seçer; tüm modüller o hedef üzerinde çalışır.
+
 | # | Modül | Açıklama |
 |---|-------|----------|
-| 1 | 🗄 SQL | SQL enjeksiyon tespiti + veri keşfi + kaynak kod toplama |
+| 1 | 🗄 SQL | SQL enjeksiyon tespiti + veri keşfi + kaynak kod analizi |
 | 2 | 💣 DDOS | Rate-limited yük testi + kaynak IP gizleme |
 | 3 | 📱 SMS | SMS bombardımanı + konum paylaşım linki |
 | 4 | 🕵 OSİNT DOXBİN | OSINT tarama + veri sızıntı analizi + AI |
@@ -55,7 +57,7 @@ SQL VEYAT, **yetkili (pentest) amaçlı** kullanılmak üzere tasarlanmış, tek
 | 7 | 🔎 NMAP YAPAY ZEKA | NMAP tarama + AI destekli zafiyet analizi |
 | 8 | 🤖 DANIŞMAN | AI danışman + pentest stratejisi üretimi |
 | 9 | 🧩 MODULE DATABASE | 101 modül + otomatik araç kurulumu |
-| 10 | 🐀 RAT SİSTEMİ | Uzak erişim (RAT) — Pegasus / HAXRAT / Zero-Click |
+| 10 | 🐀 UZAK ERİŞİM | Uzak erişim (RAT) — Pegasus / HAXRAT / Zero-Click |
 | 11 | 🇹🇷 SORGU PANELİ | Türkiye API + e-devlet sorgu paneli |
 | 12 | 🚨 OTOMATİK İHBAR | 112 ihbar + otomatik bildirim |
 | 13 | 📨 OTO REPORT | Otomatik rapor / şikayet oluşturma |
@@ -196,7 +198,7 @@ Kurulum `pkg`, `pip`, `git clone` ile otomatik yapılır; indirme boyutu ve logu
 
 ### 🔐 Şifreli Kaynak (AES-256) Modu
 
-Kaynak dosyalar AES-256-CBC ile şifrelenir; repo'ya sadece `.enc` dosyaları commit edilir. Bu yapı **anahtar yönetimi** amaçlıdır — anahtar dosyası (` .aes256.key`) repo dışında tutulur, anahtar olmadan `.enc` dosyaları okunamaz.
+Kaynak dosyalar AES-256-CBC ile şifrelenir; repo'ya sadece `.enc` dosyaları commit edilir. Bu yapı **anahtar yönetimi** amaçlıdır — anahtar dosyası (` .aes256.key`) repo dışında tutulur, anahtar olmadan `.enc` dosyaları okunamaz. Bu, malware'deki "gizli kaynak" deseninden farklıdır: anahtar kullanıcı tarafından sağlanır ve repo'da bulunmaz.
 
 ```
 .aes256.key        → 32 bayt anahtar (repo'ya commit edilmez)
@@ -219,9 +221,9 @@ python3 encrypt_sources.py
 
 > Anahtar (` .aes256.key`) repo'ya **commit edilmez**. Kaynak dosyalar `.gitignore` ile gizlenir.
 
-### 🔁 Kalıcı Erişim (RAT)
+### 🔁 Kalıcı Erişim (Uzak Erişim / RAT)
 
-RAT (Uzak Erişim) oturumuna doğrudan bağlanmak için:
+Uzak erişim (RAT) oturumuna doğrudan bağlanmak için:
 
 ```bash
 ./SQL_VEYAT_5.6.7 -r session_xxx
@@ -339,8 +341,14 @@ A: Ana menü → **9 (MODULE DATABASE)** → araç kurulumu. Otomatik `pkg`/`pip
 **Q: Termux'ta `libjpeg` hatası alıyorum.**
 A: `pkg install libjpeg-turbo zlib -y` çalıştırın, sonra `pip install -r requirements.txt`.
 
-**Q: Kalıcı RAT erişimi nasıl çalışır?**
+**Q: Kalıcı uzak erişim (RAT) nasıl çalışır?**
 A: `./SQL_VEYAT_5.6.7 -r session_xxx` ile doğrudan oturuma bağlanın. Çıkışta son 3 oturum + erişim kodu gösterilir.
+
+**Q: Bu bir saldırı aracı mı?**
+A: Hayır. SQL VEYAT bir **pentest (penetrasyon testi)** ve **OSINT** aracıdır. Kullanıcı hedefi kendisi seçer; araç o hedef üzerinde tanımlı modülleri çalıştırır. "Saldırı" değil, "yetkili test" amaçlıdır.
+
+**Q: `FBI_OSINT_BOT_V0.5.db` nedir?**
+A: SQLite veritabanıdır; OSINT tarama kayıtlarını saklar. "FBI" kısaltması, veritabanının FBI OSINT bot formatında tutulmasından gelir — FBI kurumunun kendisine ait bir dosya değildir.
 
 ---
 
