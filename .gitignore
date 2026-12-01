@@ -1,6 +1,9 @@
-# V900.12.6 [4.1]: Gizli dosyalar
+# v1.600.0 — Açık kaynak: kaynak dosyalar (.py) artık repoda, şifreli .enc yok.
+
+# Gizli / yerel dosyalar
 .env
 .lisans.json
+.ai_keys.json
 sessions.json
 *.log
 __pycache__/
@@ -9,18 +12,15 @@ rat_exfil/
 sonuclar/
 proxies.json
 
-# AES-256 anahtar dosyası (asla repoya gitmesin)
+# Eski AES-256 anahtar (artık kullanılmıyor, uyumluluk için)
 .aes256.key
 
-# Orijinal (şifrelenmemiş) kaynak dosyalar
-# loader.py ve loader.sh repoya girecek (istisna)
-*.py
-*.sh
-*.js
-!loader.py
-!loader.sh
+# Eski şifreli kaynaklar (varsa)
+*.py.enc
+*.sh.enc
+*.js.enc
 
-# Diğer gizli dizinler
+# Çalışma zamanı çıktıları
 nmap_kismi/
 the-dark_extract/
 osint_reports/

@@ -2,12 +2,37 @@
 
 ![screenshot](screenshot.jpg)
 
-> **Eğitim amaçlıdır** — SQL VEYAT, öğrenme ve pratik yapmak için geliştirilmiştir.
-> Kullanım büyük ölçüde **kullanıcının sorumluluğundadır**.
+> **Açık kaynak** — v1.600.0 itibarıyla tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
+> Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
+
+---
+
+## ⚖️ Yasal Sorumluluk Reddi
+
+SQL VEYAT **eğitim ve yetkili test (pentest)** amacıyla geliştirilmiştir.
+
+- Aracın ürettiği tarama sonuçları, bulgular, raporlar ve otomatik işlemler **garanti edilmez**;
+  yanlış/eksik sonuç olabilir.
+- Aracın hedef sistemlerde yaptığı **her türlü işlem (tarama, istek, yük, oturum, veri keşfi)
+  tamamen kullanıcının sorumluluğundadır.**
+- Hedef sistemde izin/limit aşımı, servis kesintisi, IP bloklanması, veri değişimi gibi
+  sonuçlardan geliştirici sorumlu tutulamaz.
+- Ticari/üçüncü parti servislerin (AI API'leri, SMS/e-posta servisleri, Telegram, ücretsiz
+  proxy'ler vb.) kullanım koşulları ve kotaları kullanıcıya aittir.
+- Yalnızca **yetkiniz olan** sistemlerde kullanın.
+
+> Özet: **Her şey kullanıcının sorumluluğundadır.** Kullanmadan önce ilgili sistemde test
+> izniniz olduğundan emin olun.
 
 ---
 
 ## Kurulum
+
+### Gereksinimler
+
+- Python 3.9+
+- git, curl, wget
+- Termux'ta ek olarak: `libjpeg-turbo`, `zlib`
 
 ### Termux (Android)
 
@@ -24,7 +49,7 @@ cp .env.example .env
 nano .env
 # ADMIN_SIFRE=senin_sifren
 
-./SQL_VEYAT_5.6.7
+bash SQL_VEYAT_5.6.7
 ```
 
 ### Linux / VDS
@@ -32,12 +57,23 @@ nano .env
 ```bash
 sudo apt update && sudo apt install -y python3 python3-pip git curl
 
-cd ~/SQL_VEYAT
+git clone https://github.com/ammar517/SQL_VEYAT.git
+cd SQL_VEYAT
+
 pip3 install -r requirements.txt
 
 cp .env.example .env && nano .env
 
-./SQL_VEYAT_5.6.7
+bash SQL_VEYAT_5.6.7
+```
+
+### Sadece Python ile çalıştırma
+
+Launcher'a gerek yok — `.env` dosyasını yükledikten sonra doğrudan çalıştırabilirsiniz:
+
+```bash
+set -a; . ./.env; set +a
+python3 SQL_VEYAT.py
 ```
 
 ---
@@ -47,133 +83,73 @@ cp .env.example .env && nano .env
 ### İlk Çalıştırma
 
 ```bash
-# 1. En son sürümü indir (her zaman yap!)
-git pull
-
-# 2. Çalıştır
+git pull            # her zaman en son sürümü çek
 bash SQL_VEYAT_5.6.7
 ```
 
-> **ÖNEMLİ:** Her zaman `bash SQL_VEYAT_5.6.7` ile çalıştırın.
-> `python3 SQL_VEYAT_5.6.7` veya `python3 SQL_VEYAT.py` yazmayın.
+> `bash SQL_VEYAT_5.6.7` kullanın. `python3 SQL_VEYAT_5.6.7` yazarsanız `SyntaxError` alırsınız
+> (launcher bir bash scriptidir).
 
-### RAT Oturumu (Kalıcı Erişim)
+### Uzak Erişim Oturumu
 
 ```bash
-# Belirli bir session'a doğrudan bağlan
 bash SQL_VEYAT_5.6.7 -r session_xxx
 ```
 
-### Güncelleme (Yeni Sürüm Çıktığında)
+### Güncelleme
 
 ```bash
-# Mevcut klasördeyken:
 git pull
-
-# Eski önbelleği temizle (gerekirse):
 rm -rf __pycache__/
-
-# Tekrar çalıştır:
 bash SQL_VEYAT_5.6.7
 ```
-
-> **Not:** Repoda kaynak dosyalar şifreli (`.enc`) olarak tutulur.
-> Launcher (`SQL_VEYAT_5.6.7`) otomatik olarak `loader.py` üzerinden
-> `.enc` dosyayı çözer ve bellekte çalıştırır. Siz sadece
-> `bash SQL_VEYAT_5.6.7` yazmanız yeterlidir.
 
 ---
 
-## Hata Sebepleri ve Çözümleri
+## Sık Karşılaşılan Sorunlar
 
-### `python3: can't open file 'SQL_VEYAT.py': No such file or directory`
-**Sebep:** Repoda `SQL_VEYAT.py` (açık kaynak) gitignore'da — sadece şifreli
-`SQL_VEYAT.py.enc` var.
-
-**Çözüm:** `./SQL_VEYAT_5.6.7` kullanın. Launcher otomatik olarak
-`loader.py` üzerinden `.enc` dosyayı çözüp bellekte çalıştırır.
-
-```bash
-./SQL_VEYAT_5.6.7
-```
-
-### `SyntaxError: invalid syntax` (SQL_VEYAT_5.6.7 dosyası)
-**Sebep:** `SQL_VEYAT_5.6.7` bir **bash** scripti, Python dosyası değil.
-`python3 SQL_VEYAT_5.6.7` ile çalıştırılmış.
-
-**Çözüm:** Doğru şekilde çalıştırın:
+### `SyntaxError: invalid syntax` (SQL_VEYAT_5.6.7)
+`SQL_VEYAT_5.6.7` bir bash scriptidir, Python değil.
 
 ```bash
 chmod +x SQL_VEYAT_5.6.7
-./SQL_VEYAT_5.6.7
-# veya
 bash SQL_VEYAT_5.6.7
 ```
 
-### `SyntaxError: Non-UTF-8 code starting with '\xc6'` (SQL_VEYAT.py.enc)
-**Sebep:** `.enc` dosyası AES-256-CBC ile şifreli binary veri. Doğrudan
-`python3 SQL_VEYAT.py.enc` ile çalıştırılmış.
-
-**Çözüm:** Loader üzerinden çalıştırın:
-
-```bash
-./SQL_VEYAT_5.6.7
-# veya
-python3 loader.py SQL_VEYAT.py.enc
-```
-
-### `[HATA] Anahtar dosyası bulunamadı: .aes256.key`
-**Sebep:** AES-256 anahtar dosyası repoya dahil değil (gizli dosya).
-
-**Çözüm:** `.aes256.key` dosyasını repo köküne kopyalayın.
-Anahtar, `encrypt_sources.py` ile oluşturulur:
-
-```bash
-python3 encrypt_sources.py
-```
-
-### `ModuleNotFoundError: No module named 'cryptography'`
-**Sebep:** `cryptography` paketi eksik.
-
-**Çözüm:**
+### `ModuleNotFoundError: No module named 'X'`
+Eksik paket var.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### `ModuleNotFoundError: No module named 'dotenv'`
-**Sebep:** `python-dotenv` paketi eksik.
-
-**Çözüm:**
+### `ADMIN_SIFRE` uyarısı / giriş yapamıyorum
+`.env` dosyası yok veya `ADMIN_SIFRE` boş. Fallback şifre **yoktur**.
 
 ```bash
-pip install python-dotenv
+cp .env.example .env
+nano .env          # ADMIN_SIFRE=guclu_bir_sifre
 ```
 
-### Sistem sürekli eski versiyon açıyor
-**Sebep:** Eski `SQL_VEYAT.py` (açık kaynak) yeni `.enc` dosyalarının
-üstüne yazılmış veya `__pycache__` eski `.pyc` dosyaları tutuyor.
-
-**Çözüm:**
+### Sistem eski sürümü açıyor
+Eski `__pycache__` kalıntısı olabilir.
 
 ```bash
-# Eski pycache temizle
 rm -rf __pycache__/
-
-# Doğru launcher ile çalıştır
-./SQL_VEYAT_5.6.7
+git pull
+bash SQL_VEYAT_5.6.7
 ```
 
-### `Permission denied` (SQL_VEYAT_5.6.7)
-**Sebep:** Launcher dosyasına execute izni yok (git bazen `+x` iznini kaybeder).
-
-**Çözüm:**
-
+### `Permission denied`
 ```bash
 chmod +x SQL_VEYAT_5.6.7
-./SQL_VEYAT_5.6.7
-# veya (chmod gerekmez)
-bash SQL_VEYAT_5.6.7
+```
+
+### `.enc` / `.aes256.key` dosyaları hâlâ duruyor
+v1.600.0'da kaynaklar açıktır; eski sürümden gelen `.enc` dosyaları zararsızdır, silebilirsiniz:
+
+```bash
+rm -f *.enc
 ```
 
 ---
@@ -183,7 +159,7 @@ bash SQL_VEYAT_5.6.7
 | Modül | Açıklama |
 |-------|----------|
 | `SQL_VEYAT.py` | Ana sistem — birleşik SQL veri keşfi |
-| `detayli_kaynak.py` | Detaylı kaynak tarama (V203 düzeltmeleri) |
+| `detayli_kaynak.py` | Detaylı kaynak tarama |
 | `smart_validator.py` | Akıllı doğrulama + SHA-256 cache |
 | `motor.py` | Ana motor |
 | `rat_framework.py` | Uzak Erişim (RAT) framework |
@@ -210,10 +186,16 @@ bash SQL_VEYAT_5.6.7
 | `core.py` | Çekirdek |
 | `ai_keys.py` | AI key yönetimi |
 | `codex_ai.py` | Codex AI |
-| `loader.py` | AES-256-CBC decoder |
-| `encrypt_sources.py` | Kaynak şifreleme |
-| `sifreleme.py` | Şifreleme yardımcıları |
-| `db_sifrele.py` | DB şifreleme |
+| `sifreleme.py` | Dosya şifreleme yardımcıları |
+| `db_sifrele.py` | SQLite DB şifreleme |
+| `loader.py` | Eski `.enc` loader (uyumluluk) |
+| `encrypt_sources.py` | Kaynakları tekrar `.enc` yapmak isteyenler için |
+
+---
+
+## Katkı
+
+Fork'layın, dal açın, PR gönderin. Kaynak açık — düzeltmeler memnuniyetle karşılanır.
 
 ---
 

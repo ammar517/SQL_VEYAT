@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # SQL_VEYAT_5.6.7 — Launcher (Termux/VDS)
+# v1.600.0: Açık kaynak — kaynak dosyalar şifresiz (.py), loader gerekmez.
+#
 # Kullanım:
-#   ./SQL_VEYAT_5.6.7                 → Ana menü
-#   ./SQL_VEYAT_5.6.7 -r session_xxx  → RAT oturumuna doğrudan bağlan (kalıcı erişim)
+#   bash SQL_VEYAT_5.6.7                 → Ana menü
+#   bash SQL_VEYAT_5.6.7 -r session_xxx  → Uzak erişim oturumuna doğrudan bağlan
 #
 # Örnek:
-#   ./SQL_VEYAT_5.6.7 -r session_8e4fe9f0-8afc-4b0a-ae03-9163d976c5f7
+#   bash SQL_VEYAT_5.6.7 -r session_8e4fe9f0-8afc-4b0a-ae03-9163d976c5f7
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR" || exit 1
@@ -19,35 +21,19 @@ else
     PY="/data/data/com.termux/files/usr/bin/python3"
 fi
 
-# .env dosyasını yükle (varsa)
+# .env dosyasını yükle (varsa) — ADMIN_SIFRE buradan gelir
 if [ -f ".env" ]; then
     set -a
     . ./.env
     set +a
 fi
 
-# Hedef dosyayı bul: .enc (şifreli) veya .py (açık)
-ENC_FILE="$SCRIPT_DIR/SQL_VEYAT.py.enc"
 PY_FILE="$SCRIPT_DIR/SQL_VEYAT.py"
 
-if [ -f "$ENC_FILE" ]; then
-    # Şifreli dosya var → loader.py ile çözüp çalıştır
-    if [ ! -f "$SCRIPT_DIR/loader.py" ]; then
-        echo "[HATA] loader.py bulunamadı: $SCRIPT_DIR/loader.py" >&2
-        echo "Çözüm: git pull yapın veya loader.py dosyasını repo köküne kopyalayın." >&2
-        exit 1
-    fi
-    if [ ! -f "$SCRIPT_DIR/.aes256.key" ]; then
-        echo "[HATA] .aes256.key anahtar dosyası bulunamadı." >&2
-        echo "Çözüm: .aes256.key dosyasını repo köküne kopyalayın." >&2
-        exit 1
-    fi
-    exec "$PY" "$SCRIPT_DIR/loader.py" "$ENC_FILE" "$@"
-elif [ -f "$PY_FILE" ]; then
-    # Açık dosya var → doğrudan çalıştır
-    exec "$PY" "$PY_FILE" "$@"
-else
-    echo "[HATA] Ne SQL_VEYAT.py.enc ne de SQL_VEYAT.py bulundu." >&2
+if [ ! -f "$PY_FILE" ]; then
+    echo "[HATA] SQL_VEYAT.py bulunamadı: $PY_FILE" >&2
     echo "Çözüm: git pull yapın, dosyalar eksik olabilir." >&2
     exit 1
 fi
+
+exec "$PY" "$PY_FILE" "$@"
