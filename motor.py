@@ -1216,7 +1216,7 @@ def kaynak_kod_av(parsed, out_dir, seviye, hedef_listesi=None):
 
     rapor_fp = os.path.join(kod_dir, "_OZET_RAPORU.txt")
     with open(rapor_fp, "w", encoding="utf-8") as f:
-        f.write(f"SQL_VEYAT v1.600.0 — KAYNAK KOD SIZMA RAPORU (DÜRÜST SINIFLANDIRMA)\n")
+        f.write(f"SQL_VEYAT v1.700.0 — KAYNAK KOD SIZMA RAPORU (DÜRÜST SINIFLANDIRMA)\n")
         f.write("=" * 60 + "\n")
         f.write(f"Hedef : {base}\n")
         f.write(f"Tarih : {time.strftime('%Y-%m-%d %H:%M:%S')}\n")

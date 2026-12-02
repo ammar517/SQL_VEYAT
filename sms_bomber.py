@@ -735,7 +735,9 @@ for attribute in dir(SendSms):
             servisler_sms.append(attribute)
 
             
-while 1:
+
+def menu():
+  while 1:
     system("cls||clear")
     print("""{}
 ████████████████████████████████████████
@@ -909,4 +911,6 @@ while 1:
             system("cls||clear")
             print("\nCtrl+C tuş kombinasyonu algılandı. Menüye dönülüyor..")
 
-    
+
+if __name__ == "__main__":
+    menu()

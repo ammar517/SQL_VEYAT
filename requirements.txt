@@ -1,4 +1,4 @@
-# SQL_VEYAT v1.560.92 — Gereksinimler
+# SQL_VEYAT V1.670.0 — Gereksinimler
 # Kurulum: pip install -r requirements.txt
 #
 # Termux için önce:
@@ -18,3 +18,9 @@ pyzipper>=0.3.6
 cryptography>=41.0.0
 twilio>=8.0.0
 python-dotenv>=1.0.0
+
+# V1.670.0 — OSINT / sistem derinliği
+dnspython>=2.4.0
+python-whois>=0.9.4
+psutil>=5.9.0
+beautifulsoup4>=4.12.0

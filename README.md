@@ -1,8 +1,8 @@
-# SQL VEYAT v1.600.0
+# SQL VEYAT v1.700.0
 
 ![screenshot](screenshot.jpg)
 
-> **Açık kaynak** — v1.600.0 itibarıyla tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
+> **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
 ---
@@ -43,14 +43,13 @@ pkg install python git wget curl libjpeg-turbo zlib -y
 git clone https://github.com/ammar517/SQL_VEYAT.git
 cd SQL_VEYAT
 
-pip install -r requirements.txt
+bash kur.sh          # bağımlılıklar + SQL_VEYAT komutu
+cp .env.example .env && nano .env   # ADMIN_SIFRE=...
 
-cp .env.example .env
-nano .env
-# ADMIN_SIFRE=senin_sifren
-
-bash SQL_VEYAT_5.6.7
+SQL_VEYAT            # artık her yerden çalışır
 ```
+
+> `kur.sh` bir kez çalıştırılır. Sonrasında klasöre girmeden `SQL_VEYAT` yazman yeterli.
 
 ### Linux / VDS
 

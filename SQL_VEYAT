@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# SQL_VEYAT — kısa launcher (Termux / Linux / Windows-GitBash)
+#
+# Kurulum (tek seferlik):
+#   bash kur.sh
+#
+# Sonrasında her yerden:
+#   SQL_VEYAT
+#   SQL_VEYAT -r session_xxx
+
+# Gerçek betiğin bulunduğu dizini çöz (symlink olsa bile)
+KAYNAK="${BASH_SOURCE[0]}"
+while [ -L "$KAYNAK" ]; do
+    HEDEF="$(readlink "$KAYNAK")"
+    case "$HEDEF" in
+        /*) KAYNAK="$HEDEF" ;;
+        *) KAYNAK="$(cd "$(dirname "$KAYNAK")" && pwd)/$HEDEF" ;;
+    esac
+done
+DIZIN="$(cd "$(dirname "$KAYNAK")" && pwd)"
+
+# Python bul
+if command -v python3 >/dev/null 2>&1; then
+    PY="python3"
+elif command -v python >/dev/null 2>&1; then
+    PY="python"
+else
+    echo "[HATA] Python bulunamadı. Termux: pkg install python" >&2
+    exit 1
+fi
+
+# .env yükle (ADMIN_SIFRE vb.)
+if [ -f "$DIZIN/.env" ]; then
+    set -a
+    . "$DIZIN/.env"
+    set +a
+fi
+
+if [ ! -f "$DIZIN/SQL_VEYAT.py" ]; then
+    echo "[HATA] SQL_VEYAT.py bulunamadı: $DIZIN" >&2
+    echo "Çözüm: git pull" >&2
+    exit 1
+fi
+
+cd "$DIZIN" || exit 1
+exec "$PY" "$DIZIN/SQL_VEYAT.py" "$@"

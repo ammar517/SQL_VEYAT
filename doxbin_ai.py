@@ -325,15 +325,16 @@ def rapor_panosu(kimlik, veri, analiz, console=None):
 
     # ── ALT ÇİZGİ ──
     console.print(f"[bold #ff1744]╔{'═'*60}╗[/]")
-    console.print(f"[bold #ff1744]║[/]  ◆ DOXBİN OSİNT + AI v1.600.0 — {analiz['risk_seviye']} RİSK  [bold #ff1744]║[/]")
+    console.print(f"[bold #ff1744]║[/]  ◆ DOXBİN OSİNT + AI v1.700.0 — {analiz['risk_seviye']} RİSK  [bold #ff1744]║[/]")
     console.print(f"[bold #ff1744]╚{'═'*60}╝[/]\n")
 
 # ── EKRAN (RICH MENÜ) ────────────────────────────────────────────
 def ekran_doxbin_ai():
-    """Rich tabanlı ana menü."""
+    """V1.670.0: Çok kaynaklı OSINT — gerçek toplayıcı + export."""
     from rich.console import Console
     from rich.panel import Panel
     from rich import box
+    import osint_toplayici as OS
 
     console = Console()
     BASLIK = "bold #ff1744"
@@ -342,36 +343,57 @@ def ekran_doxbin_ai():
     while True:
         console.clear()
         metin = (
-            f"[{BASLIK}]🕵 DOXBİN OSİNT + AI (V1.600.0)[/{BASLIK}]\n\n"
-            f"  Çalıntı veri havuzlarından kimlik sorgula\n"
-            f"  AI ile analiz + hack temalı rapor\n\n"
-            f"  [bold #ff1744][1][/]  🔍 Kimlik Sorgula (İsim/E-posta/Telefon)\n"
-            f"  [bold #ff1744][2][/]  📋 Veri Havuzları Listesi\n"
+            f"[{BASLIK}]🕵 OSINT TOPLAYICI (V1.670.0)[/{BASLIK}]\n\n"
+            f"  Gerçek kaynaklar: WHOIS, DNS, crt.sh, HIBP, GitHub, HTTP\n"
+            f"  Önbellek + timeout izolasyonu + risk skoru\n\n"
+            f"  [bold #ff1744][1][/]  🔍 Sorgula (domain / e-posta / telefon / isim)\n"
+            f"  [bold #ff1744][2][/]  📋 Kaynak listesi\n"
             f"  [bold #ffe600][0][/]  GERİ\n"
         )
-        console.print(Panel(metin, title="DOXBİN OSİNT + AI — KEY'SİZ",
-                           box=box.DOUBLE, border_style=CERCEVE, padding=(1, 2)))
+        console.print(Panel(metin, title="OSINT — ÇOK KAYNAKLI",
+                            box=box.DOUBLE, border_style=CERCEVE, padding=(1, 2)))
         secim = console.input(f"\n[bold #ff1744]→[/] Seçim: ").strip()
         if secim == "0":
             return
         if secim == "1":
             kimlik = console.input(
-                f"\n[bold #ff1744]Kimlik bilgisi[/] [bold #ffe600](isim/e-posta/telefon)[/]: "
+                f"\n[bold #ff1744]Kimlik[/] [bold #ffe600](domain/e-posta/telefon/isim)[/]: "
             ).strip()
             if not kimlik:
                 continue
-            console.print(f"\n[bold #ffe600]⏳ GERÇEK sorgu yapılıyor (HIBP + regex)...[/]")
-            veri = _gercek_veri_uret(kimlik, console)
-            analiz = ai_analiz(veri, console)
-            rapor_panosu(kimlik, veri, analiz, console)
-            console.input(f"\n[bold #ffe600]Menüye dönmek için Enter'a bas...[/]")
+            console.print(f"\n[bold #ffe600]⏳ Kaynaklar sorgulanıyor...[/]")
+            veri, durum = OS.topla(kimlik)
+            if veri.get("_onbellek"):
+                console.print("  [dim](önbellekten)[/]")
+            for ad, d in durum.items():
+                isaret = "[green]✓[/]" if d == "ok" else "[yellow]●[/]"
+                console.print(f"  {isaret} {ad}: {d}")
+
+            console.print(f"\n[bold #00e5ff]── BULGULAR ──[/]")
+            for alan in sorted(k for k in veri if not k.startswith("_")):
+                console.print(f"  [bold]{alan}[/]: {', '.join(map(str, veri[alan]))[:160]}")
+            risk = OS.risk_skoru(veri)
+            renk = "red" if risk >= 60 else ("yellow" if risk >= 30 else "green")
+            console.print(f"\n[bold {renk}]Risk skoru: {risk}/100[/]")
+
+            bicim = console.input(
+                "\nDışa aktar? (json/csv/html, boş=hayır): "
+            ).strip().lower()
+            if bicim in ("json", "csv", "html"):
+                yol = os.path.join(OUT_ROOT if "OUT_ROOT" in globals() else ".",
+                                   f"osint_{re.sub(r'[^A-Za-z0-9]', '_', kimlik)}.{bicim}")
+                with open(yol, "w", encoding="utf-8") as f:
+                    f.write(OS.disa_aktar(veri, bicim))
+                console.print(f"[bold #00ff41]✔ Kaydedildi: {yol}[/]")
+            console.input(f"\n[bold #ffe600]Enter...[/]")
         elif secim == "2":
-            console.print(f"\n[bold #00e5ff]🌐 VERİ HAVUZLARI:[/]")
-            for k, v in VERI_HAVUZLARI.items():
-                console.print(f"  • {v['ad']:20} | {v['url']}")
-            console.input(f"\n[bold #ffe600]Menüye dönmek için Enter'a bas...[/]")
-        else:
-            continue
+            console.print("\n[bold #00e5ff]KAYNAKLAR:[/]")
+            for ad, ac in (("whois", "Kayıt bilgisi"), ("dns", "A/MX/TXT/SPF/DMARC"),
+                           ("crt.sh", "Sertifika geçmişi → alt alan"),
+                           ("hibp", "E-posta sızıntısı"), ("github", "Profil"),
+                           ("http", "Başlık/teknoloji")):
+                console.print(f"  • {ad:10} {ac}")
+            console.input(f"\n[bold #ffe600]Enter...[/]")
 
 if __name__ == "__main__":
     ekran_doxbin_ai()
