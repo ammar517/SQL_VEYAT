@@ -325,7 +325,7 @@ def rapor_panosu(kimlik, veri, analiz, console=None):
 
     # ── ALT ÇİZGİ ──
     console.print(f"[bold #ff1744]╔{'═'*60}╗[/]")
-    console.print(f"[bold #ff1744]║[/]  ◆ DOXBİN OSİNT + AI v1.700.0 — {analiz['risk_seviye']} RİSK  [bold #ff1744]║[/]")
+    console.print(f"[bold #ff1744]║[/]  ◆ DOXBİN OSİNT + AI v1.800.0 — {analiz['risk_seviye']} RİSK  [bold #ff1744]║[/]")
     console.print(f"[bold #ff1744]╚{'═'*60}╝[/]\n")
 
 # ── EKRAN (RICH MENÜ) ────────────────────────────────────────────

@@ -6,7 +6,7 @@ Sürümü buradan değiştir; banner, menü, lisans, ayarlar ve tüm modüller
 bu modülü okur. Hiçbir yerde hard-coded sürüm stringi bırakılmamalıdır.
 """
 
-VERSION = "1.700.0"
+VERSION = "1.800.0"
 VERSION_TAG = "V" + VERSION
 VERSION_BANNER = "SQL VEYAT v" + VERSION
 CODENAME = "DENETİM"

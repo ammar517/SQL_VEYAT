@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SQL VEYAT V1.700.0 — YENİ MODÜLLER (40+)
+SQL VEYAT V1.800.0 — YENİ MODÜLLER (40+)
 ========================================
 Evil-MDNS, Cobalt Strike, SniperPhish, Hashcat, CherryPy/Werkzeug,
 SMBGhost, Tor Browser, Mimikatz, Prophet, KALI, Cloudsploit, Prowler,
@@ -382,7 +382,7 @@ def _tum_moduller_listesi():
     """Tüm modülleri listele."""
     console.clear()
     console.print(Panel(
-        f"[bold #ff00ff]📦 YENİ MODÜLLER — V1.700.0 (40+)[/]\n\n"
+        f"[bold #ff00ff]📦 YENİ MODÜLLER — V1.800.0 (40+)[/]\n\n"
         f"  [bold #00e5ff]Lateral Movement & C2:[/] Evil-MDNS, Cobalt Strike, SniperPhish\n"
         f"  [bold #00ff41]Hash Kırma:[/] Hashcat, John the Ripper\n"
         f"  [bold #ff1744]Web RCE & Zero-Day:[/] CherryPy/Werkzeug, SMBGhost\n"
@@ -396,7 +396,7 @@ def _tum_moduller_listesi():
         f"  [bold #ff1744]API & CI/CD:[/] IngressShield, Jenkins RCE\n"
         f"  [bold #00e5ff]Donanım & USB:[/] USB BadUSB\n\n"
         f"  [bold #ffe600]Toplam: {len(MODULLER)} modül[/]\n",
-        title="YENİ MODÜLLER — V1.700.0", box=box.DOUBLE, border_style="magenta", padding=(1, 2)
+        title="YENİ MODÜLLER — V1.800.0", box=box.DOUBLE, border_style="magenta", padding=(1, 2)
     ))
     console.input(f"[bold #ffe600]Ana menüye dönmek için Enter'a bas...[/]")
 
@@ -413,7 +413,7 @@ def _modul_sec_menu():
                 kategoriler[kat] = []
             kategoriler[kat].append((ad, mod["ad"]))
 
-        metin = f"[bold #ff00ff]📦 MODÜL SEÇİMİ — V1.700.0[/]\n\n"
+        metin = f"[bold #ff00ff]📦 MODÜL SEÇİMİ — V1.800.0[/]\n\n"
         for i, (kat, moduller) in enumerate(kategoriler.items(), 1):
             metin += f"  [bold #00e5ff][{i}][/] {kat} ({len(moduller)} modül)\n"
             for j, (mod_ad, mod_isim) in enumerate(moduller, 1):

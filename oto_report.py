@@ -245,7 +245,7 @@ def ekran_oto_report():
     while True:
         console.clear()
         metin = (
-            f"[{BASLIK}]📨 OTO REPORT — ŞİKAYET + KİLİTLEME (V1.700.0)[/{BASLIK}]\n\n"
+            f"[{BASLIK}]📨 OTO REPORT — ŞİKAYET + KİLİTLEME (V1.800.0)[/{BASLIK}]\n\n"
             f"  [bold #ff1744][1][/]  📸 Instagram\n"
             f"  [bold #ff1744][2][/]  🎵 TikTok\n"
             f"  [bold #ff1744][3][/]  ✈️ Telegram\n"
@@ -351,7 +351,7 @@ STRATEJILER = {
 def giris_denemesi(platform, hesap, sifre_listesi=None, adet=30, console=None):
     """Hesaba çok sayıda yanlış giriş atarak kilitlemeye/güvenlik moduna zorla.
 
-    V1.700.0-FIX: Platforma özel strateji. Instagram AJAX endpoint'i imzalı
+    V1.800.0-FIX: Platforma özel strateji. Instagram AJAX endpoint'i imzalı
     istek istediği için her istek 400 dönüyordu; artık klasik form POST +
     CSRF token kullanılıyor (canlı testte 200).
     """

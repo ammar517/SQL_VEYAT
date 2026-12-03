@@ -16,6 +16,13 @@ import core
 import dogrulama
 import sifreleme
 
+# V1.700.1: operasyon() içinde kullanılan modüller import edilmemişti —
+# NameError: EE / SV / APIS / rapor tanımsız. Hepsi burada bağlanıyor.
+import smart_validator as SV
+import api_scanner as APIS
+import evidence_engine as EE
+import rapor
+
 SQLMAP = CFG.SQLMAP_YOLU
 
 # V203-FIX-3: nmap_kismi dizinini birden fazla konumda ara.
@@ -1216,7 +1223,7 @@ def kaynak_kod_av(parsed, out_dir, seviye, hedef_listesi=None):
 
     rapor_fp = os.path.join(kod_dir, "_OZET_RAPORU.txt")
     with open(rapor_fp, "w", encoding="utf-8") as f:
-        f.write(f"SQL_VEYAT v1.700.0 — KAYNAK KOD SIZMA RAPORU (DÜRÜST SINIFLANDIRMA)\n")
+        f.write(f"SQL_VEYAT v1.800.0 — KAYNAK KOD SIZMA RAPORU (DÜRÜST SINIFLANDIRMA)\n")
         f.write("=" * 60 + "\n")
         f.write(f"Hedef : {base}\n")
         f.write(f"Tarih : {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
@@ -1777,11 +1784,13 @@ def operasyon(parsed, out_dir, seviye, sifre=None, durum=None):
         ev.json_kaydet()
         # Raporlar
         raporlar = rapor.tum_raporlari_olustur(ev, degisim, host, out_dir)
-        core.log(f'V203 Raporlar: TXT={raporlar["txt"].split("/")[-1]}  '
-                 f'HTML={raporlar["html"].split("/")[-1]}  '
-                 f'JSON={raporlar["json"].split("/")[-1]}', core.G)
+        # V1.700.1: rapor fonksiyonu None dönebilir — .split() patlamasın
+        _ad = lambda p: os.path.basename(p) if p else "—"
+        core.log(f'V203 Raporlar: TXT={_ad(raporlar.get("txt"))}  '
+                 f'HTML={_ad(raporlar.get("html"))}  '
+                 f'JSON={_ad(raporlar.get("json"))}', core.G)
         if raporlar.get('pdf'):
-            core.log(f'  PDF: {raporlar["pdf"].split("/")[-1]}', core.G)
+            core.log(f'  PDF: {_ad(raporlar.get("pdf"))}', core.G)
     except Exception as _e:
         core.log(f'V203 rapor hatası: {_e}', core.Y)
 

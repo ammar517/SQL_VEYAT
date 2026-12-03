@@ -754,7 +754,7 @@ def _ai_analiz(hedef, sonuclar, SQL_VEYAT_modul):
 # ═══════════════════════════════════════════════════════════════════
 ISLEM_KAYDI_DOSYA = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".modul_islem_kaydi.jsonl")
 MERKEZI_RAPOR_DOSYA = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".modul_merkezi_rapor.json")
-SURUM = "v1.700.0"
+SURUM = "v1.800.0"
 
 
 def islem_kaydet(hedef, kategori, modul, bulgu_sayisi, sure_s):

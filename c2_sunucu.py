@@ -13,7 +13,7 @@ Bu modül GERÇEK bir C2 (Command & Control) sunucusu çalıştırır.
 
 Kullanım:
   python3 c2_sunucu.py              # Flask + Cloudflared başlat
-  SQL_VEYAT_1.600.0 -r session_xxx      # Bu sunucuya bağlan (kalıcı erişim)
+  SQL_VEYAT_1.800.0 -r session_xxx      # Bu sunucuya bağlan (kalıcı erişim)
 """
 
 import os
