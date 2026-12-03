@@ -623,17 +623,18 @@ def _ciz():
 
 
 def _menu_satir_metni(idx, secili, hucre):
-    """Tek menü hücresinin metni — hücre genişliğini aşmaz."""
+    """Tek menü hücresinin metni — büyük yazı, hücreyi aşmaz."""
     if idx >= len(_MENU_OGELERI):
         return " " * hucre
     tus, ikon, ad_k, ac_k, _ = _MENU_OGELERI[idx]
-    on_ek = f" [{tus}] {ikon} "
-    kalan = max(1, hucre - ui.display_width(on_ek))
-    ad = ui.truncate(t(ad_k), kalan)
+    # V1.700.0: daha büyük/ferah düzen — ikon ve ad vurgulu
+    on_ek = f" {B}[{tus}]{RS} {ikon} "
+    kalan = max(1, hucre - ui.display_width(f" [{tus}] {ikon} "))
+    ad = ui.truncate(t(ad_k).upper(), kalan)
     dolgu = ui.pad(ad, kalan)
     if idx == secili:
-        return f"{SECILI}{on_ek}{dolgu}{RS}"
-    return f" [{tus}]{RS} {GR}{ikon}{RS} {W}{dolgu}{RS}"
+        return f"{SECILI}{B} [{tus}] {ikon} {dolgu}{RS}"
+    return f" {B}[{tus}]{RS} {ikon} {W}{B}{dolgu}{RS}"
 
 
 def _menu_aciklama_metni(idx, hucre):
@@ -662,7 +663,7 @@ def _menu_satirlari_uret(secili, kaydirma=0):
     sabit = logo_satir + baslik_satir + 3 + 1 + bilgi_satir + 2
     gorunur = ui.gorunur_satir_sayisi(satir_sayisi, sabit)
     # Görünür satır → kaç öğe (her öğe 2 satır)
-    maks_oge = max(k, (gorunur // 2) * k)
+    maks_oge = max(k, gorunur * k)
 
     toplam = len(_MENU_OGELERI)
     bas = min(kaydirma, max(0, toplam - maks_oge))
@@ -677,18 +678,17 @@ def _menu_satirlari_uret(secili, kaydirma=0):
     baslik = f"{t('menu.title')} — {VER.VERSION_BANNER}"
     satirlar.append(f"  {R}{B}║{RS}{R}{B}{ui.pad(baslik, ic, '^')}{RS}{R}{B}║{RS}")
     satirlar.append(f"  {R}{B}╠{'═'*ic}╣{RS}")
+    # V1.700.0: açıklama satırı yok — sadece büyük başlıklar
     for s in range(bas, son, k):
         hucreler = "".join(_menu_satir_metni(s + c, secili, hucre) for c in range(k))
         satirlar.append(f"  {R}║{RS}{hucreler}{R}║{RS}")
-        aciklamalar = "".join(_menu_aciklama_metni(s + c, hucre) for c in range(k))
-        satirlar.append(f"  {R}║{RS}{aciklamalar}{R}║{RS}")
     satirlar.append(f"  {R}{B}╚{'═'*ic}╝{RS}")
     return satirlar
 
 
 def _logo_basilsin(satir_sayisi, k):
     """Logo için yeterli dikey yer var mı?"""
-    menu_satir = 3 + ((len(_MENU_OGELERI) + k - 1) // k) * 2 + 1
+    menu_satir = 3 + ((len(_MENU_OGELERI) + k - 1) // k) + 1
     return satir_sayisi >= menu_satir + 9 + 5 + 16
 
 
@@ -763,7 +763,7 @@ def _ciz_menu_satir(i, secili):
     hucre = _CIZIM["hucre"]
 
     def _satir_of(idx):
-        return _CIZIM["menu_baslangic"] + 3 + ((idx - bas) // k) * 2
+        return _CIZIM["menu_baslangic"] + 3 + ((idx - bas) // k)
 
     etkilenen = {_satir_of(i), _satir_of(secili)}
     yeni = _menu_satirlari_uret(secili, bas)

