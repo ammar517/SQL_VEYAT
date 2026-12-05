@@ -7,6 +7,11 @@ V203-FIX-1: MAX_RESPONSE_BYTES 5MB→10MB; kesim uyarısı için MAX_RESPONSE_UY
 V203-FIX-6: DOSYA_INDIRME_ESIK 0.3→0.45 (sahte veri filtresi güçlendirildi).
 V203-FIX-9: CLOUDFLARE_SKIP bayrağı (domain doğrulamada CDN sayfalarını atla)."""
 import os
+import sys
+
+# V2.100.0: Windows'ta "python3" komutu yok — yorumlayıcı adı platforma göre.
+# PYTHON_CMD, araç komut listelerinde ve motor'da kullanılır.
+PYTHON_CMD = sys.executable or ("python" if os.name == "nt" else "python3")
 
 TIMEOUT_NMAP        = 360
 TIMEOUT_SQLMAP_DETEK = 1200
@@ -569,25 +574,28 @@ CANDIDATE_PATHS = [
     "/config.yaml", "/config.yml", "/settings.py", "/.env.local",
 ]
 
+# V2.100.0: ZAP yolu araç listesinden ÖNCE tanımlanmalı (NameError önlemi)
+ZAP = "zap.bat" if os.name == "nt" else "zap.sh"
+
 SQLI_ARACLARI = [
-    {"ad": "sqlmap", "komut": ["python3", "{sqlmap}", "-u", "{url}", "--batch",
+    {"ad": "sqlmap", "komut": [PYTHON_CMD, "{sqlmap}", "-u", "{url}", "--batch",
                   "--level={level}", "--risk={risk}", "--threads={threads}",
                   "--timeout={s_timeout}", "--retries={s_retries}",
                   "--flush-session", "-o", "{out}/sqlmap"],
      "aciklama": "Kapsamlı SQLi tespiti + exploit"},
-    {"ad": "owasp_zap", "komut": ["zap.sh", "-cmd", "-quickscan", "{url}",
+    {"ad": "owasp_zap", "komut": [ZAP, "-cmd", "-quickscan", "{url}",
                   "-J", "{out}/zap.json"],
      "aciklama": "OWASP ZAP otomatik tarama"},
-    {"ad": "nosqlmap", "komut": ["python3", "{nosqlmap}", "-u", "{url}",
+    {"ad": "nosqlmap", "komut": [PYTHON_CMD, "{nosqlmap}", "-u", "{url}",
                   "--output", "{out}/nosqlmap.json"],
      "aciklama": "NoSQL (MongoDB, CouchDB) SQLi"},
-    {"ad": "bbqsql", "komut": ["python3", "{bbqsql}", "-u", "{url}",
+    {"ad": "bbqsql", "komut": [PYTHON_CMD, "{bbqsql}", "-u", "{url}",
                   "-o", "{out}/bbqsql"],
      "aciklama": "Blind SQLi framework"},
     {"ad": "jsql", "komut": ["java", "-jar", "{jsql}", "-u", "{url}",
                   "-o", "{out}/jsql"],
      "aciklama": "jSQL Injection"},
-    {"ad": "the_mole", "komut": ["python3", "{mole}", "-u", "{url}",
+    {"ad": "the_mole", "komut": [PYTHON_CMD, "{mole}", "-u", "{url}",
                   "-o", "{out}/mole"],
      "aciklama": "The Mole otomatik SQLi"},
     {"ad": "burp", "komut": ["burpsuite", "--project-file", "{out}/burp.burp",
@@ -598,7 +606,7 @@ SQLI_ARACLARI = [
     {"ad": "wapiti", "komut": ["wapiti", "{url}", "-o", "{out}/wapiti.html",
                   "-f", "html"],
      "aciklama": "SQLi, XSS, LFI/RFI tarama"},
-    {"ad": "commix", "komut": ["python3", "{commix}", "-u", "{url}",
+    {"ad": "commix", "komut": [PYTHON_CMD, "{commix}", "-u", "{url}",
                   "-o", "{out}/commix"],
      "aciklama": "Command injection + SQLi"},
 ]
@@ -647,7 +655,7 @@ ZAFIYET_ARACLARI = [
                   "-m", "sql,xss,file,blindsql,timesql,network_devices,nikto",
                   "--timeout", "10", "--max-scan-time", "300"],
      "aciklama": "SQLi, XSS, LFI/RFI"},
-    {"ad": "dirsearch", "komut": ["python3", "{dirsearch}", "-u", "{url}",
+    {"ad": "dirsearch", "komut": [PYTHON_CMD, "{dirsearch}", "-u", "{url}",
                   "-e", "php,asp,aspx,jsp,py,conf,bak,sql,zip,env",
                   "-t", "30", "--timeout", "10",
                   "-o", "{out}/dirsearch.txt"],
@@ -670,7 +678,8 @@ BBQSQL        = os.path.join(os.path.expanduser("~"), "bbqsql", "bbqsql.py")
 JSQL          = os.path.join(os.path.expanduser("~"), "jsql", "jsql.jar")
 MOLE          = os.path.join(os.path.expanduser("~"), "themole", "mole.py")
 NUCLEI        = "nuclei"
-ZAP           = "zap.sh"
+# V2.100.0: Windows'ta ZAP "zap.bat"/"zap.exe" olarak kurulur
+ZAP           = "zap.bat" if os.name == "nt" else "zap.sh"
 NIKTO         = "nikto"
 WPSCAN        = "wpscan"
 WAPITI        = "wapiti"

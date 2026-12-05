@@ -149,7 +149,6 @@ def dogrula(response, yol: str) -> dict:
     kaynak_uzantilari = (".env", ".php", ".sql", ".py", ".yaml", ".yml",
                          ".json", ".xml", ".ini", ".conf", ".cfg",
                          "/.git/", "/.svn/", "/.htaccess", "/.htpasswd")
-    ct_html = "text/html" in ct
     kaynak_bekleniyor = any(yol_l.endswith(u) or u in yol_l
                             for u in kaynak_uzantilari)
 

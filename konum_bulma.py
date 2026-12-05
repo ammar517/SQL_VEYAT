@@ -40,7 +40,8 @@ BOT_COUNT = 0
 LOCK = threading.Lock()
 
 def clear():
-    os.system('clear')
+    # V2.100.0: Windows'ta "clear" yok → cls
+    os.system('cls' if os.name == 'nt' else 'clear')
 
 def banner():
     clear()
@@ -69,19 +70,24 @@ def send_telegram(message):
             pass
 
 def check_cloudflared():
+    # V2.100.0-FIX: eskiden her durumda True dönüyordu (FileNotFoundError yakalanmıyordu)
     try:
-        subprocess.run(['cloudflared', '--version'], capture_output=True, timeout=5)
-        return True
-    except:
+        r = subprocess.run(['cloudflared', '--version'], capture_output=True, timeout=5)
+        return r.returncode == 0
+    except Exception:
         return False
 
 def install_cloudflared():
     print(f"{YELLOW}[*] Cloudflared kuruluyor...{RESET}")
     try:
-        os.system('pkg install cloudflared -y 2>/dev/null || apt install cloudflared -y 2>/dev/null')
+        # V2.100.0: Windows'ta pkg/apt yok — winget dene
+        if os.name == "nt":
+            os.system('winget install --id Cloudflare.cloudflared --silent --accept-package-agreements --accept-source-agreements')
+        else:
+            os.system('pkg install cloudflared -y 2>/dev/null || apt install cloudflared -y 2>/dev/null')
         time.sleep(2)
         return check_cloudflared()
-    except:
+    except Exception:
         return False
 
 def start_tunnel():

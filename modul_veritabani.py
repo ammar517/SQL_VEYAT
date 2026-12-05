@@ -178,6 +178,7 @@ MODUL_IMZALAR = {
         (r"(?i)(union\s+select|information_schema|sleep\(|benchmark\(|pg_sleep)", "KRİTİK", "SQL injection payload izi"),
         (r"(?i)(db_password|db_pass|database_password|db_user|db_host)", "YÜKSEK", "DB kimlik bilgisi"),
         (r"(?i)(mysqli_|PDOStatement|->query\(|execute\()", "ORTA", "DB sorgu kodu"),
+        (r"(?i)(db_password|database.*error|sql.*injection)", "YÜKSEK", "SQLi izi"),
     ],
     "XSS ENGINE": [
         (r"(?i)(<script|onerror=|onload=|javascript:|document\.cookie|eval\()", "YÜKSEK", "XSS payload / DOM izi"),
@@ -539,10 +540,9 @@ MODUL_IMZALAR = {
         (r"(?i)(network.?exploit|service.*exploit|port.*exploit)", "KRİTİK", "Ağ exploit izi"),
         (r"(?i)(msf.*exploit|metasploit.*network|nmap.*exploit)", "YÜKSEK", "Ağ servis exploit"),
     ],
-    "SQL INJECTION": [
-        (r"(?i)(union\s+select|information_schema|sqlstate|ORA-\d{5})", "KRİTİK", "SQLi payload"),
-        (r"(?i)(db_password|database.*error|sql.*injection)", "YÜKSEK", "SQLi izi"),
-    ],
+    # V2.100.0-FIX: "SQL INJECTION" burada ikinci kez tanımlanıyordu ve
+    # yukarıdaki 4 imzayı eziyordu. Tekrar tanım kaldırıldı; eksik imza
+    # yukarıdaki birleşik bloğa eklendi.
     "XSS": [
         (r"(?i)(<script|onerror=|javascript:|document\.cookie|eval\()", "KRİTİK", "XSS payload"),
         (r"(?i)(innerHTML|document\.write|insertAdjacentHTML)", "YÜKSEK", "DOM XSS"),
@@ -603,9 +603,7 @@ def _modul_tara(modul_adi, icerik_metin):
 def _hedef_veri_topla(parsed, out_dir, durum=None):
     """Hedeften kaynak kod + gizli dosyaları indir, metin olarak birleştir."""
     import detayli_kaynak as dk
-    from urllib.parse import urlparse
 
-    base = f"{parsed.scheme}://{parsed.netloc}"
     toplanan = []
     try:
         av = dk.DetayliKaynakCekici(parsed, out_dir, durum=durum)
@@ -678,7 +676,8 @@ def _rapor_yaz(out_dir, hedef, sonuclar):
     for s in sonuclar:
         for onem, aciklama, ornek in s["bulgular"]:
             tum_bulgular.append((s["modul"], onem, aciklama, ornek))
-    tum_bulgular.sort(key=lambda x: _ONEM_SIRISA.get(x[1], 9))
+    # V2.100.0-FIX: _ONEM_SIRISA yazım hatası → _ONEM_SIRASI
+    tum_bulgular.sort(key=lambda x: _ONEM_SIRASI.get(x[1], 9))
 
     # skor
     skor = 0
@@ -740,6 +739,12 @@ def _ai_analiz(hedef, sonuclar, SQL_VEYAT_modul):
     if not ozet:
         return "Hedefte belirgin bulgu bulunamadı."
     metin = "\n".join(ozet)
+    # V2.100.0-FIX: SQL_VEYAT_modul verilmezse ana modülü kendimiz buluruz
+    if SQL_VEYAT_modul is None:
+        import sys
+        SQL_VEYAT_modul = sys.modules.get("SQL_VEYAT") or sys.modules.get("__main__")
+    if SQL_VEYAT_modul is None or not hasattr(SQL_VEYAT_modul, "_ai_sor"):
+        return "AI çekirdeği bulunamadı (SQL_VEYAT yüklenmemiş)."
     return SQL_VEYAT_modul._ai_sor(
         f"Hedef: {hedef}\n\nMODULE DATABASE tarama sonuçları:\n{metin}\n\n"
         f"Bunları analiz et. Hangi açıklar en kritik? e-devlet/mhrs/eba gibi "

@@ -48,8 +48,7 @@ V203-FIX-10: Yeni EKSTRA YOLLAR listesi eklendi (modern framework/cloud):
              .npmrc, .yarnrc, .cargo/credentials, AWS config, GCP, Helm.
 ─────────────────────────────────────────────────────────────────────
 """
-import os, re, time, urllib.parse, hashlib
-import requests
+import os, re, time, urllib.parse
 import core
 import config as CFG
 import smart_validator as SV
@@ -667,6 +666,12 @@ class DetayliKaynakCekici:
         elif not ext:
             safe = safe + "." + gercek_uzanti
 
+        # V2.100.0-FIX: Windows'ta dosya adı 255 karakteri aşamaz (WinError 206).
+        # Uzun URL yolları kırpılır; uzantı korunur.
+        if len(safe) > 180:
+            kok, son_ek = os.path.splitext(safe)
+            safe = kok[:180 - len(son_ek)] + son_ek
+
         fp = os.path.join(self.kod_dir, safe)
 
         # V203-FIX-8: Çakışma durumunda uzantıyı koru
@@ -754,7 +759,7 @@ class DetayliKaynakCekici:
             gecerli, r2, neden = self._indir_ve_dogrula(yol)
             if gecerli and r2:
                 ct = r2.headers.get("Content-Type", "")
-                fp = self._kaydet(yol, r2.content, ct)
+                self._kaydet(yol, r2.content, ct)
                 self.bulunan[yol] = len(r2.content)
                 indirildi += 1
                 if indirildi >= 25:
@@ -773,7 +778,7 @@ class DetayliKaynakCekici:
             gecerli, r, neden = self._indir_ve_dogrula(yol)
             if gecerli and r:
                 ct = r.headers.get("Content-Type", "")
-                fp = self._kaydet(yol, r.content, ct)
+                self._kaydet(yol, r.content, ct)
                 self.bulunan[yol] = len(r.content)
                 self._log("KOD", f"API doc: {yol} ({len(r.content)} byte)")
 
@@ -794,7 +799,7 @@ class DetayliKaynakCekici:
                     import json as _j
                     gql_data = _j.loads(gql_r.content)
                     if "data" in gql_data or "errors" in gql_data:
-                        fp = self._kaydet("/graphql_introspect", gql_r.content, "application/json")
+                        self._kaydet("/graphql_introspect", gql_r.content, "application/json")
                         self.bulunan["/graphql_introspect"] = len(gql_r.content)
                         self._log("KOD", f"GraphQL schema: {len(gql_r.content)} byte")
                 except Exception:
@@ -809,7 +814,7 @@ class DetayliKaynakCekici:
             gecerli, r, neden = self._indir_ve_dogrula(yol)
             if gecerli and r:
                 ct = r.headers.get("Content-Type", "")
-                fp = self._kaydet(yol, r.content, ct)
+                self._kaydet(yol, r.content, ct)
                 self.bulunan[yol] = len(r.content)
                 self._log("KOD", f"  BULUNDU: {yol} ({len(r.content)} byte)")
                 if yol in ("/.git/config", "/.git/HEAD"):
@@ -827,7 +832,7 @@ class DetayliKaynakCekici:
             gecerli, r, neden = self._indir_dogrulamasiz(yol)
             if gecerli and r:
                 ct = r.headers.get("Content-Type", "")
-                fp = self._kaydet(yol, r.content, ct)
+                self._kaydet(yol, r.content, ct)
                 self.bulunan[yol] = len(r.content)
                 self._log("KOD", f"  İNDİRİLDİ: {yol} ({len(r.content)} byte)")
         self.html_varliklari_cek()
@@ -842,7 +847,7 @@ class DetayliKaynakCekici:
             gecerli, r, neden = self._indir_ve_dogrula(yol)
             if gecerli and r:
                 ct = r.headers.get("Content-Type", "")
-                fp = self._kaydet(yol, r.content, ct)
+                self._kaydet(yol, r.content, ct)
                 self.bulunan[yol] = len(r.content)
                 onizleme = r.content[:300].decode("utf-8", errors="ignore")
                 self._log("ŞİF", f"  VERİ: {yol} — {onizleme[:80]}...")
@@ -935,7 +940,7 @@ class DetayliKaynakCekici:
             gecerli, r, neden = self._indir_ve_dogrula(yol)
             if gecerli and r:
                 ct = r.headers.get("Content-Type", "")
-                fp = self._kaydet(yol, r.content, ct)
+                self._kaydet(yol, r.content, ct)
                 self.bulunan[yol] = len(r.content)
                 self._log("KOD", f"  BULUNDU: {yol} ({len(r.content)} byte) [{neden}]")
                 if yol in ("/.git/config", "/.git/HEAD"):
@@ -970,7 +975,6 @@ def detayli_kaynak_menu(console, parsed=None, out_dir=None, durum=None):
     from rich.panel import Panel
     from rich.table import Table
     from rich import box
-    import config as CFG
 
     if not parsed:
         import core as _core
@@ -987,7 +991,8 @@ def detayli_kaynak_menu(console, parsed=None, out_dir=None, durum=None):
             return
         host = parsed.netloc.split(":")[0]
         import re as _re, time as _time
-        domain_safe = _re.sub(r"[^A-Za-z0-9._-]", "_", host)
+        # V2.100.0-FIX: Windows yasak karakterleri (`:`, `?`, `*`) de temizlenir
+        domain_safe = _re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", host).strip(" .")[:80] or "hedef"
         stamp = _time.strftime("%Y%m%d_%H%M%S")
         base_dir = os.path.dirname(os.path.abspath(__file__))
         out_root  = os.path.join(base_dir, "sonuclar")

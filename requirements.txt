@@ -1,4 +1,4 @@
-# SQL_VEYAT V1.670.0 — Gereksinimler
+# SQL_VEYAT V2.100.0 — Gereksinimler
 # Kurulum: pip install -r requirements.txt
 #
 # Termux için önce:
@@ -6,6 +6,9 @@
 #
 # Sonra:
 #   pip install -r requirements.txt
+#
+# Not: Modüller lazy yüklenir. Bir paket eksikse yalnızca o modül
+# açılmaz; ana program çalışmaya devam eder ve eksik paketi söyler.
 
 flask>=2.3.0
 requests>=2.28.0
@@ -18,6 +21,16 @@ pyzipper>=0.3.6
 cryptography>=41.0.0
 twilio>=8.0.0
 python-dotenv>=1.0.0
+
+# V2.100.0-FIX: sms_bomber.py bunu import ediyordu ama listede yoktu
+colorama>=0.4.6
+
+# V2.100.0-FIX: osint_doxbin PDF dışa aktarımı (opsiyonel ama kodda kullanılıyor)
+reportlab>=4.0.0
+
+# PDF rapor (rapor.py) — opsiyonel; ikisi de yoksa TXT/HTML/JSON üretilir
+# weasyprint>=60.0
+# pdfkit>=1.0.0
 
 # V1.670.0 — OSINT / sistem derinliği
 dnspython>=2.4.0

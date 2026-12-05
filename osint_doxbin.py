@@ -77,9 +77,12 @@ def _token_kaydet(token):
     with open(token_dosya, "w") as f:
         f.write(token)
 
-DB_PATH = Path("FBI_OSINT_BOT_V0.5.db")
-LOG_PATH = Path("FBI_OSINT_BOT_V0.5.log")
-REPORT_DIR = Path("osint_reports")
+# V2.100.0-FIX: yollar çalışma dizinine göre değil, modülün bulunduğu
+# klasöre göre çözülüyor. Başka dizinden çalıştırılınca DB "kaybolmuyor".
+_BASE = Path(__file__).resolve().parent
+DB_PATH = _BASE / "FBI_OSINT_BOT_V0.5.db"
+LOG_PATH = _BASE / "FBI_OSINT_BOT_V0.5.log"
+REPORT_DIR = _BASE / "osint_reports"
 REPORT_DIR.mkdir(exist_ok=True)
 
 MAX_CONCURRENT = 6

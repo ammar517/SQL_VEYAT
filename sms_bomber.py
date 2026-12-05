@@ -722,7 +722,6 @@ class SendSms():
             log.error(f"[HATA] Servis hatası: {e}")
             print(f"{Fore.LIGHTRED_EX}[-] {Style.RESET_ALL}Başarısız! {self.phone} --> api.ido.com.tr")
 
-from colorama import Fore, Style
 from time import sleep
 from os import system
 import threading
@@ -760,7 +759,7 @@ def menu():
 ███████████████▄▄▄▄▄▄▄██████████████████
 ████████████████████████████████████████
 
-    Sms API: {}           TR/AZE
+    Sms API: {}{}           TR/AZE{}
     """.format(Fore.LIGHTCYAN_EX, len(servisler_sms), Style.RESET_ALL, Fore.LIGHTRED_EX))
     try:
         menu = (input(Fore.LIGHTCYAN_EX + " 1- Normal SMS Bomber\n\n 2- ULTRA SMS Bomber  \n\n 3- Çıkış\n\n " + Fore.LIGHTYELLOW_EX + " Seçim: "))

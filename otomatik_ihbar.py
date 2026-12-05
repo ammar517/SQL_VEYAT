@@ -5,6 +5,7 @@ V1.600.0 — OTOMATİK İHBAR MODÜLÜ
 112 hatına yüzlerce sahte ihbar gönderimi (anonim, IP gizli).
 Kanallar: Web form (112.gov.tr), e-posta, SMS (112), telefon (otomatik arama).
 """
+import os
 import random
 import string
 import time
@@ -173,7 +174,7 @@ def gonder_web_form(ihbar, stats, stop_event, console=None):
         else:
             stats["hatali"] += 1
             return False
-    except Exception as e:
+    except Exception:
         stats["hatali"] += 1
         return False
 
@@ -223,9 +224,15 @@ def gonder_eposta(ihbar, stats, stop_event, console=None):
         msg["From"] = "ihbarci@gmail.com"
         msg["To"] = "ihbar@112.gov.tr"
         # Gerçek SMTP gönderimi (Gmail)
+        # V2.100.0-FIX: GMAIL_PASS yoksa sahte şifreyle giriş denemek yerine
+        # gönderim atlanır (eskiden "basarili" sayılıp yanlış sonuç veriyordu).
+        gmail_pass = os.environ.get("GMAIL_PASS", "").strip()
+        if not gmail_pass:
+            stats["hatali"] += 1
+            return False
         with smtplib.SMTP("smtp.gmail.com", 587, timeout=10) as s:
             s.starttls()
-            s.login("ihbarci@gmail.com", os.environ.get("GMAIL_PASS", "ihbar2024"))
+            s.login("ihbarci@gmail.com", gmail_pass)
             s.sendmail("ihbarci@gmail.com", "ihbar@112.gov.tr", msg.as_string())
         stats["basarili"] += 1
         if console and stats["basarili"] % 5 == 0:

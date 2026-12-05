@@ -269,7 +269,6 @@ def ekran_oto_report():
         plat_map = {"1": "instagram", "2": "tiktok", "3": "telegram",
                     "4": "discord", "5": "whatsapp", "6": "facebook"}
         platform = plat_map[secim]
-        p = PLATFORMLAR[platform]
 
         hesap = console.input(
             f"\n[bold #ff1744]Hesap adı[/] [bold #ffe600](@ ile veya olmadan)[/]: "

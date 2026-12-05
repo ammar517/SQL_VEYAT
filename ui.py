@@ -7,6 +7,7 @@ runtime hesap. Emoji ve Doğu Asya geniş karakterleri 2 hücre sayılır; `len(
 bunları 1 saydığı için kutu kenarları kayıyordu.
 """
 
+import os
 import re
 import shutil
 import sys
@@ -154,6 +155,22 @@ def gorunur_satir_sayisi(satir_sayisi, sabit_satir, min_satir=2):
 
 
 def clear_screen():
-    """Ekranı ve kaydırma geçmişini temizle, imleci başa al."""
+    """Ekranı ve kaydırma geçmişini temizle, imleci başa al.
+
+    V2.100.0: Windows'ta eski konsol ANSI'yi desteklemez; os.system("cls")
+    kullanılır. Unix/Termux'ta ANSI dizisi (kaydırma geçmişi de silinir).
+    """
+    if os.name == "nt":
+        os.system("cls")
+        return
     sys.stdout.write("\x1b[2J\x1b[3J\x1b[H")
     sys.stdout.flush()
+
+
+def platform_adi():
+    """Kısa platform etiketi — bilgi panelinde gösterilir."""
+    if os.name == "nt":
+        return "Windows"
+    if "android" in sys.platform or os.environ.get("PREFIX", "").endswith("com.termux/files/usr"):
+        return "Android"
+    return sys.platform

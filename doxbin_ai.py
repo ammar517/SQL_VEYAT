@@ -267,7 +267,6 @@ def rapor_panosu(kimlik, veri, analiz, console=None):
     from rich.table import Table
     from rich import box
 
-    BASLIK = "bold #ff1744"
     CERCEVE = "bold #ff1744"
     RISK_RENK = {
         "DÜŞÜK": "bold #00ff41",
@@ -380,7 +379,11 @@ def ekran_doxbin_ai():
                 "\nDışa aktar? (json/csv/html, boş=hayır): "
             ).strip().lower()
             if bicim in ("json", "csv", "html"):
-                yol = os.path.join(OUT_ROOT if "OUT_ROOT" in globals() else ".",
+                # V2.100.0-FIX: OUT_ROOT bu modülde tanımlı değildi; "in globals()"
+                # kontrolü de yanlıştı (dış modülün globali görünmez). Modül dizini kullanılır.
+                _out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "osint_reports")
+                os.makedirs(_out, exist_ok=True)
+                yol = os.path.join(_out,
                                    f"osint_{re.sub(r'[^A-Za-z0-9]', '_', kimlik)}.{bicim}")
                 with open(yol, "w", encoding="utf-8") as f:
                     f.write(OS.disa_aktar(veri, bicim))

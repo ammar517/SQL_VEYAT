@@ -48,8 +48,6 @@ def codex_sor(soru, prompt_adi="deepseek-new", api_key=None, console=None):
     if console is None:
         from rich.console import Console
         console = Console()
-    BASLIK = "bold #ff1744"
-    CERCEVE = "bold #ff1744"
 
     # API key
     if not api_key:
