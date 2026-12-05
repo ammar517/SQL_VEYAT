@@ -8,6 +8,30 @@ Platform otomatik algılanır (ekran temizleme, ikili yol bulma, yol/dosya adı 
 
 ---
 
+## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.100.0 — Platform & Sağlamlık</span></h3>
+
+<span style="color:#00ff41">✔ **Windows desteği**</span> — ekran temizleme, `nmap.exe` arama, yorumlayıcı adı ve ZAP yolu platforma göre çözülür.
+
+<span style="color:#00ff41">✔ **Yol güvenliği**</span> — hedef adlarındaki `:` `?` `*` temizlenir; uzun dosya adları kırpılır (<span style="color:#ff9100">WinError 206 bitti</span>).
+
+<span style="color:#00ff41">✔ **Ajanlar**</span> — Termux komutları Windows'ta `cmd.exe`'ye çevrilir; WhatsApp/galeri yolları platforma göre seçilir.
+
+<span style="color:#00ff41">✔ **Hata düzeltmeleri**</span> — ezilen modül imzaları, tanımsız değişkenler, bozuk format dizeleri, her zaman `True` dönen cloudflared kontrolü.
+
+<span style="color:#00e5ff">🧹 **Temizlik**</span> — ölü kod ve kullanılmayan importlar ayıklandı.
+
+<h3><span style="color:#ff1744">■ Phishing düzeltmeleri</span></h3>
+
+<span style="color:#00ff41">✔ **Port çakışması**</span> — <span style="color:#ff9100">`Address already in use`</span> bitti. Port doluysa otomatik boş port seçilir, tünel gerçek porta bağlanır.
+
+<span style="color:#00ff41">✔ **Login sayfası hataları**</span> — SPA siteleri (Instagram/Facebook) artık bozulmuyor: varlık/API istekleri orijinal siteye yönlendirilir, klon mobil UA ile çekilir.
+
+<span style="color:#00ff41">✔ **2 adımlı giriş**</span> — Instagram'da kullanıcı adı ilk adımda kaydedilir, şifre ikinci adımda tamamlanır.
+
+---
+
 ## ⚖️ Yasal Sorumluluk Reddi
 
 SQL VEYAT **eğitim ve yetkili test (pentest)** amacıyla geliştirilmiştir.
