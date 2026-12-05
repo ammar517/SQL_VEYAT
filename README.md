@@ -1,7 +1,10 @@
-# SQL VEYAT v1.800.0
+# SQL VEYAT v2.100.0
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
+
+**v2.100.0 — platform uyumluluğu:** Windows, Linux ve Android/Termux üzerinde çalışır.
+Platform otomatik algılanır (ekran temizleme, ikili yol bulma, yol/dosya adı güvenliği).
 
 ---
 
@@ -31,6 +34,7 @@ SQL VEYAT **eğitim ve yetkili test (pentest)** amacıyla geliştirilmiştir.
 - Python 3.9+
 - git, curl, wget
 - Termux'ta ek olarak: `libjpeg-turbo`, `zlib`
+- Windows'ta: Python 3.9+ (PATH'te), `nmap`/`sqlmap` isteğe bağlı
 
 ### Termux (Android)
 
@@ -64,6 +68,24 @@ cp .env.example .env && nano .env
 bash SQL_VEYAT_5.6.7
 ```
 
+### Windows
+
+```bat
+git clone https://github.com/ammar517/SQL_VEYAT.git
+cd SQL_VEYAT
+
+python -m pip install -r requirements.txt
+
+copy .env.example .env
+notepad .env
+:: ADMIN_SIFRE=...
+
+python SQL_VEYAT.py
+```
+
+> Windows'ta `python`/`py` kullanın (`python3` yok). `nmap`/`sqlmap` PATH'te yoksa
+> ilgili modüller atlanır, ana program çalışmaya devam eder.
+
 ### Sadece Python ile çalıştırma
 
 Launcher'a gerek yok — `.env` dosyasını yükledikten sonra doğrudan çalıştırabilirsiniz:
@@ -85,7 +107,7 @@ bash SQL_VEYAT_5.6.7
 ```
 
 > `bash SQL_VEYAT_5.6.7` kullanın. `python3 SQL_VEYAT_5.6.7` yazarsanız `SyntaxError` alırsınız
-> (launcher bir bash scriptidir).
+> (launcher bir bash scriptidir). Windows'ta launcher yerine `python SQL_VEYAT.py` kullanın.
 
 ### Uzak Erişim Oturumu
 
@@ -140,6 +162,20 @@ bash SQL_VEYAT_5.6.7
 ### `Permission denied`
 ```bash
 chmod +x SQL_VEYAT_5.6.7
+```
+
+### Windows'ta `python3` bulunamadı
+Windows'ta yorumlayıcı adı `python3` değil `python`'dur.
+
+```bat
+python SQL_VEYAT.py
+```
+
+### Windows'ta `WinError 206` (dosya adı çok uzun)
+v2.100.0'da uzun URL yolları ve dosya adları otomatik kırpılır; güncel sürümü çekin.
+
+```bat
+git pull
 ```
 
 ### `.enc` / `.aes256.key` dosyaları hâlâ duruyor
