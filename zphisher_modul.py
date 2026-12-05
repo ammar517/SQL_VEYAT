@@ -85,8 +85,12 @@ def _gomulu_calistir(console, marka, yonlendirme, klon_url=None, yol="/"):
         sunucu, _, url, klon_var = phishing.baslat(
             marka, yonlendirme, GOMULU_PORT, klon_url=klon_url)
     except OSError as e:
-        console.print(f"  [bold #ff1744]✘ Port {GOMULU_PORT} kullanımda: {e}[/]")
+        console.print(f"  [bold #ff1744]✘ Sunucu başlatılamadı: {e}[/]")
         return
+    # V2.100.0: port doluysa başlat() boş port seçer — tünel GERÇEK porta bağlanmalı
+    gercek_port = sunucu.server_address[1]
+    if gercek_port != GOMULU_PORT:
+        console.print(f"  [bold #ffe600]⚠ Port {GOMULU_PORT} doluydu → {gercek_port} kullanılıyor[/]")
     if klon_url and not klon_var:
         console.print("  [bold #ffe600]⚠ Klon alınamadı — gömülü şablon kullanılıyor[/]")
 
@@ -101,7 +105,7 @@ def _gomulu_calistir(console, marka, yonlendirme, klon_url=None, yol="/"):
     tunel_proc = None
     if secim == "1":
         console.print("  [bold #ffe600]⏳ Tünel açılıyor (DNS yayılımı bekleniyor)...[/]")
-        sonuc = phishing.tunel_baslat(GOMULU_PORT)
+        sonuc = phishing.tunel_baslat(gercek_port)
         if sonuc:
             taban, tunel_proc = sonuc
             # Yolu ekle → link orijinal siteye benzer görünür
@@ -112,7 +116,7 @@ def _gomulu_calistir(console, marka, yonlendirme, klon_url=None, yol="/"):
             paylas = url
     elif secim == "2":
         console.print("  [bold #ffe600]⏳ Kısa link üretiliyor (tünel + doğrulama)...[/]")
-        sonuc = phishing.tunel_baslat(GOMULU_PORT)
+        sonuc = phishing.tunel_baslat(gercek_port)
         if sonuc:
             taban, tunel_proc = sonuc
             paylas = phishing.kisalt(taban.rstrip("/") + yol)
