@@ -1,7 +1,5 @@
 # SQL VEYAT v1.800.0
 
-![screenshot](screenshot.jpg)
-
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
