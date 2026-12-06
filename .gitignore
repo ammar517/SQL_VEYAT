@@ -25,3 +25,10 @@ nmap_kismi/
 the-dark_extract/
 osint_reports/
 prompts/
+
+# V2.200.0 çalışma zamanı
+tg_osint.db
+_tg_cikti/
+Telegram_csv.rar
+.phishing_ayar.json
+veyat_ajan.py

@@ -1,14 +1,34 @@
-# SQL VEYAT v2.100.0
+# SQL VEYAT v2.200.0
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
-**v2.100.0 — platform uyumluluğu:** Windows, Linux ve Android/Termux üzerinde çalışır.
-Platform otomatik algılanır (ekran temizleme, ikili yol bulma, yol/dosya adı güvenliği).
+**v2.200.0 — BÜYÜK GÜNCELLEME:** OTP (fake numara ile giriş), 2 yeni RAT, Telegram OSINT yerel veri,
+fotoğraf derin analiz, APK↔terminal "Bağla", GitHub otomatik güncelleme, `-s` oturum listesi, anonim log.
 
 ---
 
 ## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.200.0 — Büyük Güncelleme</span></h3>
+
+<span style="color:#00ff41">✔ **OTP modülü**</span> — Telegram/TikTok/WhatsApp/Instagram/X/Discord/Facebook için fake numara ile giriş; 153 ülke, gerçek numara (5sim) + ücretsiz public numaralar.
+
+<span style="color:#00ff41">✔ **2 yeni RAT**</span> — AndroRAT (Java, APK derler) ve bağımlılıksız Python ajan. Ayrı çalışırlar.
+
+<span style="color:#00ff41">✔ **Telegram OSINT**</span> — 28.45M kayıtlık yerel veri (Release'ten otomatik indirme / manuel yol), SQLite indeksli sorgu.
+
+<span style="color:#00ff41">✔ **Fotoğraf analiz**</span> — EXIF (GPS/tarih/cihaz) + EXIF silinse içerik analizi ve ters görsel arama.
+
+<span style="color:#00ff41">✔ **Bağla**</span> — APK ↔ terminal yerel kod eşleşmesi; oturum terminal kapanana dek açık.
+
+<span style="color:#00ff41">✔ **Güncelleme + dil**</span> — açılışta TR/EN dil seçimi; GitHub'da yeni sürüm varsa güncelle/kal sorusu.
+
+<span style="color:#00ff41">✔ **Oturumlar**</span> — `SQL_VEYAT -s` tüm oturumları listeler; anonim kullanım/hata logu.
+
+<span style="color:#00e5ff">🎨 **Tema**</span> — koyu, parlamasız menü; sol-üst çekmece + alt erişim çubuğu. Admin şifresiz.
+
+<span style="color:#00ff41">✔ **Çıkış düzeltmesi**</span> — Ctrl+C / 0 / q artık her yerden temiz çıkar.
 
 <h3><span style="color:#ff1744">■ v2.100.0 — Platform & Sağlamlık</span></h3>
 

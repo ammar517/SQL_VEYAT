@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SQL VEYAT — Rapor üretici (V1.800.0)
+SQL VEYAT — Rapor üretici
 =====================================
 Bulgu → önem → kanıt → öneri yapısında rapor. Metin / JSON / HTML.
 

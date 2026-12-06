@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SQL VEYAT v2.100.0 — BİRLEŞİK SQL VERİ ÇALMA SİSTEMİ
-V2.100.0 DÜZELTMELER (statik denetim raporu A–E + ek tarama):
+SQL VEYAT — BİRLEŞİK SQL VERİ ÇALMA SİSTEMİ
+V2.200.0 DÜZELTMELER (büyük güncelleme):
   FIX-A1: Riskli/agresif modüller artık LAZY yükleniyor. Bir modülün eksik
           paketi (flask, twilio, telegram, reportlab...) ana programı çökertmiyor.
   FIX-A2: Eksik paket için anlaşılır Türkçe hata + `pip install` komutu gösterilir.
@@ -99,6 +99,14 @@ _LAZY_MODULLER = {
     "doxbin_ai": "requests",
     "yeni_moduller": None,
     "sms_bomber": "colorama",
+    "rat_androrat": None,
+    "rat_pyagent": None,
+    "otp_sistemi": "requests",
+    "tg_osint": "requests",
+    "foto_analiz": "PIL",
+    "bagla": None,
+    "oturum": None,
+    "guncelleme": "requests",
 }
 _YUKLENEN = {}
 
@@ -142,10 +150,18 @@ konum_bulma = _Lazy("konum_bulma")
 osint_doxbin = _Lazy("osint_doxbin")
 modul_veritabani = _Lazy("modul_veritabani")
 rat_sistemi = _Lazy("rat_sistemi")
+rat_androrat = _Lazy("rat_androrat")
+rat_pyagent = _Lazy("rat_pyagent")
 sorgu_paneli = _Lazy("sorgu_paneli")
 otomatik_ihbar = _Lazy("otomatik_ihbar")
 oto_report = _Lazy("oto_report")
 zphisher_modul = _Lazy("zphisher_modul")
+otp_sistemi = _Lazy("otp_sistemi")
+tg_osint = _Lazy("tg_osint")
+foto_analiz = _Lazy("foto_analiz")
+bagla = _Lazy("bagla")
+oturum = _Lazy("oturum")
+guncelleme = _Lazy("guncelleme")
 codex_ai = _Lazy("codex_ai")
 doxbin_ai = _Lazy("doxbin_ai")
 yeni_moduller = _Lazy("yeni_moduller")
@@ -248,6 +264,8 @@ _MENU_OGELERI = [
     ("15", "🤖", "menu.codex",     "menu.codex.desc",     "__codex__"),
     ("16", "🕵", "menu.doxbin",    "menu.doxbin.desc",    "__doxbin_ai__"),
     ("17", "📦", "menu.yeni",      "menu.yeni.desc",      "__yeni_moduller__"),
+    ("18", "📲", "menu.otp",       "menu.otp.desc",       "__otp__"),
+    ("19", "🔗", "menu.bagla",     "menu.bagla.desc",     "__bagla__"),
     ("*", "🔑",  "menu.lisans",    "menu.lisans.desc",    "__lisans__"),
     ("0", "🚪",  "menu.exit",      "menu.exit.desc",      "__cikis__"),
 ]
@@ -345,45 +363,8 @@ def ekran_lisans():
             time.sleep(1.5)
         
         elif secim == "2":
-            # Admin panel
-            # Lisans dosyasında kayıtlı şifre varsa onu kullan (kullanıcı değiştirmiş olabilir)
-            l_dosya = _lisans_yukle()
-            kayitli_sifre = l_dosya.get("admin_sifre", "")
-            if kayitli_sifre:
-                ADMIN_SIFRE = kayitli_sifre
-            console.clear()
-            # V1.600.0 [2.2]: Fallback şifre yok — env veya lisans dosyasındaki şifre
-            sifre_kaynagi = kayitli_sifre or ADMIN_SIFRE
-            if not sifre_kaynagi:
-                console.print(Panel(
-                    f"[{BASLIK}]ADMIN PANEL GİRİŞİ[/{BASLIK}]\n\n"
-                    f"  [bold #ffe600]⚠ ADMIN_SIFRE tanımlı değil![/]\n"
-                    f"  Şifre için: export ADMIN_SIFRE=\"sifreniz\"\n"
-                    f"  veya .lisans.json içinde 'admin_sifre' alanı doldurun.\n",
-                    title="🔑 ADMIN PANEL", box=box.DOUBLE, border_style=CERCEVE, padding=(1, 2)
-                ))
-                time.sleep(2)
-                continue
-            console.print(Panel(
-                f"[{BASLIK}]ADMIN PANEL GİRİŞİ[/{BASLIK}]\n\n"
-                f"  Kullanıcı adı ve şifre gir:\n\n"
-                f"  [bold #ffe600](Şifre: env ADMIN_SIFRE veya lisans dosyası)[/]\n",
-                title="🔑 ADMIN PANEL", box=box.DOUBLE, border_style=CERCEVE, padding=(1, 2)
-            ))
-            kullanici = console.input(f"[bold #ff1744]→[/] Kullanıcı adı: ").strip()
-            sifre = console.input(f"[bold #ff1744]→[/] Şifre: ").strip()
-
-            # Kullanıcı adı: admin (büyük/küçük harf duyarsız)
-            kullanici_ok = kullanici.lower() in (ADMIN_KULLANICI, "admin", "root")
-            # V1.600.0 [2.2]: Sadece env + lisans dosyası şifresi — fallback yok
-            sifre_ok = (sifre == sifre_kaynagi)
-
-            if kullanici_ok and sifre_ok:
-                ekran_admin_panel()
-            else:
-                console.print(f"\n[bold #ff1744]✘ Yanlış kullanıcı adı veya şifre.[/]")
-                console.print(f"[bold #ffe600]İpucu: Şifreyi env ADMIN_SIFRE'den kontrol edin[/]")
-                time.sleep(1.5)
+            # V2.200.0: Admin panel artık ŞİFRESİZ — herkese açık
+            ekran_admin_panel()
         
         elif secim == "3":
             # Lisans bilgisi
@@ -563,6 +544,7 @@ _json = json  # V1.600.0-FIX: çift import kaldırıldı
 _TEMA_DOSYASI = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".tema.json")
 
 TEMALAR = {
+    "0": {"ad": "STEALTH (koyu)", "cerceve": "#8b1e2d", "bar_dolu": "#3fb950", "bar_bos": "#1c1c1c", "baslik": "#c9d1d9", "alt_arka": "#161b22", "vurgu": "#d29922"},
     "1": {"ad": "BLOOD RED",    "cerceve": "#ff1744", "bar_dolu": "#00ff41", "bar_bos": "#3d0a0a", "baslik": "#00e5ff", "alt_arka": "#cc0000", "vurgu": "#ffe600"},
     "2": {"ad": "MATRIX",       "cerceve": "#00ff41", "bar_dolu": "#00ff41", "bar_bos": "#003300", "baslik": "#00ff41", "alt_arka": "#005500", "vurgu": "#00e5ff"},
     "3": {"ad": "CYBER BLUE",   "cerceve": "#00e5ff", "bar_dolu": "#00e5ff", "bar_bos": "#001a2e", "baslik": "#ffffff", "alt_arka": "#005577", "vurgu": "#ffe600"},
@@ -578,7 +560,7 @@ def _tema_yukle():
                 return _json.load(f)
     except Exception:
         pass
-    return TEMALAR["1"].copy()
+    return TEMALAR["0"].copy()
 
 def _tema_kaydet(t):
     try:
@@ -698,8 +680,8 @@ SQL_VEYAT_LOGO = (
     "\033[1;31m╚══════╝  ╚══▀▀═╝  ╚══════╝   \033[0;31m   ╚═╝   ╚══════╝   ╚═╝   ╚═╝  ╚═╝   ╚═╝  \033[0m"
 )
 
-R  = "\033[1;31m"; D  = "\033[0;31m"; W  = "\033[1;37m"
-G  = "\033[1;32m"; GR = "\033[0;37m"; SECILI = "\033[1;41m"; RS = "\033[0m"
+R  = "\033[0;31m"; D  = "\033[0;90m"; W  = "\033[0;97m"
+G  = "\033[0;32m"; GR = "\033[0;37m"; SECILI = "\033[48;5;236m\033[0;97m"; RS = "\033[0m"
 B  = "\033[1m"
 
 # V1.670.0: çizim durumu — satır diff'i ve imleç konumu için
@@ -731,17 +713,18 @@ def _ciz():
 
     baslik = f"{VER.VERSION_BANNER} — {t('app.subtitle')}"
     slogan = f"{t('app.slogan')}  |  {t('app.developer')}"
+    # V2.200.0: sol-üst çekmece işareti (☰) — menü erişimi
     if satir_sayisi >= 18:
         sys.stdout.write(
-            f"\n  {GR}{'═'*ic}{RS}\n"
+            f"  {D}☰{RS} {GR}{'─'*max(1, ic-2)}{RS}\n"
             f"  {R}{B}{ui.pad(baslik, ic, '^')}{RS}\n"
-            f"  {GR}{'═'*ic}{RS}\n"
-            f"  {W}{ui.pad(slogan, ic, '^')}{RS}\n\n"
+            f"  {GR}{'─'*ic}{RS}\n"
+            f"  {GR}{ui.pad(slogan, ic, '^')}{RS}\n\n"
         )
         satir += 6
     else:
         # Çok dar ekran: tek satır başlık, ayraç/slogan yok
-        sys.stdout.write(f"  {R}{B}{ui.pad(baslik, ic, '^')}{RS}\n\n")
+        sys.stdout.write(f"  {D}☰{RS} {R}{B}{ui.pad(baslik, max(1, ic-2))}{RS}\n\n")
         satir += 3
     # Menü bu satırdan sonra başlar
     _CIZIM["imlec_satiri"] = satir
@@ -854,6 +837,7 @@ def _ciz_bilgi():
     if kolon < 80 or satir_sayisi < 30:
         sys.stdout.write(
             f"  {D}{B}╚{'═'*ic}╝{RS}\n"
+            f"  {D}☰ ↑↓ ↵ q{RS}\n"
             f"  {R}{B}{t('menu.prompt')}{RS}"
         )
         sys.stdout.flush()
@@ -869,7 +853,7 @@ def _ciz_bilgi():
         + _ikili(f"💻 {GR}{t('info.termux')}:{RS} {W}{termux_v}{RS}",
                  f"{GR}{t('info.time')}:{RS} {W}{saat_str}{RS}")  # termux_v: Windows'ta "Windows"
         + f"  {D}{B}╚{'═'*ic}╝{RS}\n"
-        + f"  {R}{B}{ui.pad(VER.VERSION_BANNER, ic, '^')}{RS} {GR}── \"{t('app.slogan')}\"{RS}\n"
+        + f"  {D}☰ menü  ↑↓ gez  ↵ seç  q çık  * lisans  -s oturumlar{RS}\n"
         + f"  {GR}{B}{ui.pad(t('menu.hint'), ic, '^')}{RS}\n\n"
         + f"  {R}{B}{t('menu.prompt')}{RS}"
     )
@@ -912,22 +896,24 @@ def _ciz_menu_satir(i, secili):
 # ═══════════════════════ V1.670.0: DİL SEÇİMİ + BOOT EKRANI ═══════════════════════
 # Dil durumu artık i18n modülünde; _DIL geriye dönük alias olarak tutulur.
 def _dil_secimi():
-    """Dil seçimi — kayıtlıysa atlar, değilse sorar ve kalıcılaştırır."""
-    if i18n.dil_kayitli_mi():
-        i18n.load_language()
-        return
-
+    """Dil seçimi — V2.200.0: HER açılışta TR+EN birlikte sorar (oturum boyunca geçerli)."""
     console.clear()
     BASLIK = "bold #ff1744"
     metin = (
-        f"[{BASLIK}]🌐 {t('lang.title')}[/{BASLIK}]\n\n"
-        f"  [bold #ff1744][1][/]  🇹🇷 {t('lang.tr')}\n"
-        f"  [bold #ff1744][2][/]  🇬🇧 {t('lang.en')}\n"
+        f"[{BASLIK}]🌐 SQL_VEYAT SİSTEM DİLİNİ SEÇİN / SELECT SYSTEM LANGUAGE[/{BASLIK}]\n\n"
+        f"  [bold #ff1744][1][/]  🇹🇷 TÜRKÇE\n"
+        f"  [bold #ff1744][2][/]  🇬🇧 ENGLISH\n"
     )
-    console.print(Panel(metin, title=t("lang.title"),
+    console.print(Panel(metin, title="DİL / LANGUAGE",
                        box=box.DOUBLE, border_style="bold #ff1744", padding=(1, 2)))
-    secim = console.input(f"\n[bold #ff1744]→[/] {t('lang.prompt')}: ").strip()
-    i18n.set_language("en" if secim == "2" else "tr")
+    secim = console.input("\n[bold #ff1744]→[/] Seçim / Choice (1/2): ").strip()
+    dil = "en" if secim == "2" else "tr"
+    i18n.set_language(dil)
+    # V2.200.0: yeni sürüm varsa (seçilen dilde) sor
+    try:
+        guncelleme.kontrol(VER.VERSION, dil, console)
+    except Exception:
+        pass
 
 
 LOGO = [
@@ -1341,6 +1327,9 @@ def ekran1_ana_menu():
         try:
             return _eylem_calistir_ic(eylem)
         except KeyboardInterrupt:
+            # V2.200.0: Alt menüde Ctrl+C → ana menüye dön (çıkış değil),
+            # ama ana menüdeki Ctrl+C yukarıdaki döngüde CIKIS'a gider.
+            console.print(f"\n[bold #ffe600]{t('common.back')}[/]")
             return "DEVAM"
         except Exception as e:
             import traceback
@@ -1351,6 +1340,10 @@ def ekran1_ana_menu():
             return "DEVAM"
 
     def _eylem_calistir_ic(eylem):
+        try:
+            oturum.anonim_log("menu", {"eylem": eylem})
+        except Exception:
+            pass
         if eylem == "__cikis__":
             ui.clear_screen()
             # V1.670.0: Son aktif oturumu + erişim kodu göster
@@ -1427,6 +1420,12 @@ def ekran1_ana_menu():
         elif eylem == "__zphisher__":
             _modul_animasyonu_calistir(eylem)
             zphisher_modul.ekran_zphisher()
+            return "DEVAM"
+        elif eylem == "__otp__":
+            otp_sistemi.ekran(console)
+            return "DEVAM"
+        elif eylem == "__bagla__":
+            bagla.ekran(console)
             return "DEVAM"
         elif eylem == "__codex__":
             _modul_animasyonu_calistir(eylem)
@@ -2016,12 +2015,16 @@ def ekran_osint():
             console.input(f"[bold #ffe600]Enter...[/]")
 
 def ekran_tg_osint():
-    """TELEGRAM OSİNT alt menüsü — API zinciri (gettg.id + freeapiservice)."""
+    """TELEGRAM OSİNT — yerel veri (Telegram_csv) + API yedeği."""
     while True:
         console.clear()
+        hazir = tg_osint.db_var_mi()
+        durum = "[bold #00ff41]veri hazır[/]" if hazir else "[bold #ffe600]veri yok — kur[/]"
         metin = (
             f"[{BASLIK}]{t('tg.title')}[/{BASLIK}]\n\n"
-            f"  [bold #ff1744][1][/]  TELEGRAM USERNAME / ID SORGU\n"
+            f"  Veri: {durum} (28.45M kayıt)\n\n"
+            f"  [bold #ff1744][1][/]  TELEFON / ID / İSİM / KULLANICI SORGU\n"
+            f"  [bold #ff1744][2][/]  VERİ KUR (Release indir / yol gir / indeksle)\n"
             f"  [bold #ffe600][0][/]  GERİ\n"
         )
         console.print(Panel(metin, title=f"{VER.VERSION_BANNER} — TELEGRAM OSINT", box=box.DOUBLE,
@@ -2029,35 +2032,18 @@ def ekran_tg_osint():
         secim = console.input(f"\n[bold #ff1744]→[/] Seçim: ").strip()
         if secim == "0":
             return
+        elif secim == "2":
+            tg_osint.hazirla(console)
+            console.input(f"[bold #ffe600]Enter...[/]")
         elif secim == "1":
-            sorgu = console.input(f"[bold #ff1744]Telegram username veya ID[/]: ").strip()
+            if not tg_osint.db_var_mi() and not tg_osint.hazirla(console):
+                console.input(f"[bold #ffe600]Enter...[/]")
+                continue
+            sorgu = console.input(f"[bold #ff1744]Telefon / ID / isim / kullanıcı[/]: ").strip()
             if not sorgu:
                 continue
-            # API zinciri: 1. gettg.id, 2. freeapiservice
-            console.print(f"\n[bold #00e5ff]🔍 Sorgulanıyor (API zinciri: 1.→2.)...[/]")
-            basarili = False
-            for i, url_sablon in enumerate(CFG.TGOSINT_URLS):
-                url = url_sablon.format(q=sorgu)
-                try:
-                    r = _req.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
-                    if r.status_code == 200:
-                        metin_r = r.text.strip()
-                        if metin_r and metin_r not in ("null", "[]", "{}"):
-                            try:
-                                data = r.json()
-                            except Exception:
-                                data = {"ham": metin_r[:500]}
-                            console.print(Panel(
-                                f"[bold #00ff41]✔ TELEGRAM SONUCU (API-{i+1})[/]\n\n"
-                                f"  {json.dumps(data, ensure_ascii=False, indent=2)[:2000]}\n",
-                                title="TELEGRAM OSİNT", box=box.DOUBLE, border_style=CERCEVE, padding=(1, 2)
-                            ))
-                            basarili = True
-                            break
-                except Exception:
-                    continue
-            if not basarili:
-                console.print(f"[bold #ff1744]✘ Tüm API'ler cevap vermedi (rate limit / geçici).[/]")
+            console.print(f"\n[bold #00e5ff]🔍 Sorgulanıyor...[/]")
+            tg_osint.sorgu(sorgu, console)
             console.input(f"[bold #ffe600]Enter...[/]")
 
 def ekran_konum():
@@ -2068,6 +2054,7 @@ def ekran_konum():
             f"[{BASLIK}]{t('konum.title')}[/{BASLIK}]\n\n"
             f"  [bold #ff1744][1][/]  KURBAN LİNKİ OLUŞTUR (cloudflared + Flask)\n"
             f"  [bold #ff1744][2][/]  MEVCUT KURBANLARI GÖSTER\n"
+            f"  [bold #ff1744][3][/]  📸 FOTOĞRAF ANALİZ (EXIF / derin)\n"
             f"  [bold #ffe600][0][/]  GERİ\n"
         )
         console.print(Panel(metin, title=f"{VER.VERSION_BANNER} — LOCATION", box=box.DOUBLE,
@@ -2075,6 +2062,11 @@ def ekran_konum():
         secim = console.input(f"\n[bold #ff1744]→[/] Seçim: ").strip()
         if secim == "0":
             return
+        elif secim == "3":
+            yol = console.input("  Fotoğraf dosya yolu: ").strip().strip("'\"")
+            if yol:
+                foto_analiz.analiz(os.path.expanduser(yol), console)
+            console.input(f"[bold #ffe600]Enter...[/]")
         elif secim == "1":
             console.print(f"\n[bold #00e5ff]🚀 Kurban linki oluşturuluyor...[/]")
             try:
@@ -2218,16 +2210,24 @@ def ekran_rat_sistemi():
             f"  [bold #00e5ff][4][/]  📦 VERİ TOPLA + .ZIP (Gerçek JPEG/WAV/DB)\n"
             f"  [bold #00e5ff][5][/]  ⚙ AKTİF OTURUMLAR (Kurban Yönetimi)\n"
             f"  [bold #ff0055][6][/]  🐀 {t('rat.haxrat')}\n"
+            f"  [bold #00e5ff][7][/]  🐀 ANDRORAT (Java — APK derler)\n"
+            f"  [bold #00e5ff][8][/]  🐍 PYTHON AJAN (bağımlılıksız)\n"
             f"  [bold #ffe600][0][/]  {t('common.back')}\n"
         )
         console.print(Panel(metin, title=f"{VER.VERSION_BANNER} — RAT SYSTEM", box=box.DOUBLE, border_style=CERCEVE, padding=(1, 2)))
         secim = console.input(f"\n[bold #ff1744]→[/] Seçim: ").strip()
         if secim == "0":
             return
-        if secim not in ("1","2","3","4","5","6"):
+        if secim not in ("1","2","3","4","5","6","7","8"):
             continue
 
-        if secim == "6":
+        if secim == "7":
+            rat_androrat.ekran(console)
+            continue
+        elif secim == "8":
+            rat_pyagent.ekran(console)
+            continue
+        elif secim == "6":
             # V1.600.0 YENİ: HAXRAT — Gerçek RAT (Haxxus mimarisi)
             rat_sistemi.haxrat_kontrol_paneli()
         elif secim == "1":
@@ -3133,6 +3133,9 @@ def main():
     import argparse
     parser = argparse.ArgumentParser(description=f"SQL VEYAT v{VER.VERSION}")
     parser.add_argument("-r", "--resume", help="Session ID to resume")
+    parser.add_argument("-s", "--sessions", action="store_true",
+                        help="Eski/yeni tüm oturumları listele ve seç")
+    parser.add_argument("--bagla", help="APK eşleşme kodu (6 hane)")
     args, unknown = parser.parse_known_args()
 
     # V1.670.0: .env dosyasını yükle (python-dotenv varsa)
@@ -3149,6 +3152,30 @@ def main():
             _s.tumunu_yukle()
     except Exception:
         pass
+
+    if args.sessions:
+        # V2.200.0: -s → tüm oturumları listele, seçimle gir
+        console.clear()
+        oturum.oturumlari_listele(console)
+        console.input("\n[bold #ffe600]Enter...[/]")
+        return
+
+    if args.bagla:
+        # V2.200.0: APK'dan gelen eşleşme kodu — doğrula, oturum açık tut
+        console.clear()
+        beklenen = bagla._oku()
+        if args.bagla.strip() == beklenen and beklenen:
+            console.print(f"[bold #00ff41]✔ APK eşleşti — oturum açık.[/]")
+            console.print("[dim]Ctrl+C ile bitir.[/]")
+            try:
+                while True:
+                    time.sleep(1)
+            except KeyboardInterrupt:
+                pass
+        else:
+            console.print(f"[bold #ff1744]✘ Kod yanlış. Beklenen: {beklenen}[/]")
+            time.sleep(2)
+        return
 
     if args.resume:
         # Session Resume Modu
@@ -3204,10 +3231,12 @@ def main():
     # V303: döngü — ana menü → alt modül veya SQL seviye
     while True:
         sonuc = ekran1_ana_menu()
-        if not sonuc or sonuc == "DEVAM":
-            continue   # alt menüden geri dönüldü veya boş → tekrar menü
-        if sonuc == "CIKIS":
+        # V2.200.0-FIX: ekran1_ana_menu() çıkışta None döner; eskiden `not sonuc`
+        # ile "continue" edilip asla çıkılmıyordu. Artık None = çıkış.
+        if sonuc is None:
             return
+        if sonuc == "DEVAM":
+            continue   # alt menüden geri dönüldü → tekrar menü
         seviye = sonuc  # SAFE / DEEP / AGGRESSIVE / LAB-RED-TEAM
 
         domain = console.input(
@@ -3442,7 +3471,7 @@ def _pentester_ai_calistir(parsed, out_dir, host):
     with open(rapor_fp, "w", encoding="utf-8") as f:
         f.write(f"PENTESTER AI RAPORU — {host}\n")
         f.write(f"Tarih: {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
-        f.write(f"Versiyon: V1.600.0\n")
+        f.write(f"Versiyon: {VER.VERSION}\n")
         f.write(f"Çerçeve: Yetkili Pentest (Groq Uyumlu)\n")
         f.write("=" * 60 + "\n\n")
         f.write("AŞAMA 1: KEŞİF STRATEJİSİ:\n")
@@ -3473,3 +3502,11 @@ if __name__ == "__main__":
         main()
     except KeyboardInterrupt:
         console.print(f"\n[bold #ffe600]Kullanıcı durdurdu.[/]")
+    finally:
+        # V2.200.0: her durumda temiz çıkış (imleç/ekran düzelt)
+        try:
+            sys.stdout.write("\x1b[?25h\n")  # imleci geri getir
+            sys.stdout.flush()
+        except Exception:
+            pass
+        sys.exit(0)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# HAXRAT AJANI v1.800.0 — SQL VEYAT (Haxxus mimarisi — GERÇEK — TAM KONTROL)
+# HAXRAT AJANI — SQL VEYAT (Haxxus mimarisi — GERÇEK — TAM KONTROL)
 # V1.600.0 [1.1]: HTTP protokolü (urllib) — Flask C2 ile uyumlu, istemci kütüphanesi yok
 import os, sys, json, time, shutil, subprocess, sqlite3, re, logging
 import urllib.request, urllib.error

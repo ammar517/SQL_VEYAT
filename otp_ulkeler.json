@@ -1,0 +1,767 @@
+[
+ {
+  "slug": "afghanistan",
+  "ad": "Afghanistan",
+  "kod": "+93"
+ },
+ {
+  "slug": "albania",
+  "ad": "Albania",
+  "kod": "+355"
+ },
+ {
+  "slug": "algeria",
+  "ad": "Algeria",
+  "kod": "+213"
+ },
+ {
+  "slug": "angola",
+  "ad": "Angola",
+  "kod": "+244"
+ },
+ {
+  "slug": "antiguaandbarbuda",
+  "ad": "Antigua and Barbuda",
+  "kod": "+1268"
+ },
+ {
+  "slug": "argentina",
+  "ad": "Argentina",
+  "kod": "+54"
+ },
+ {
+  "slug": "armenia",
+  "ad": "Armenia",
+  "kod": "+374"
+ },
+ {
+  "slug": "aruba",
+  "ad": "Aruba",
+  "kod": "+297"
+ },
+ {
+  "slug": "australia",
+  "ad": "Australia",
+  "kod": "+61"
+ },
+ {
+  "slug": "austria",
+  "ad": "Austria",
+  "kod": "+43"
+ },
+ {
+  "slug": "azerbaijan",
+  "ad": "Azerbaijan",
+  "kod": "+994"
+ },
+ {
+  "slug": "bahamas",
+  "ad": "Bahamas",
+  "kod": "+1"
+ },
+ {
+  "slug": "bahrain",
+  "ad": "Bahrain",
+  "kod": "+973"
+ },
+ {
+  "slug": "bangladesh",
+  "ad": "Bangladesh",
+  "kod": "+880"
+ },
+ {
+  "slug": "barbados",
+  "ad": "Barbados",
+  "kod": "+1246"
+ },
+ {
+  "slug": "belgium",
+  "ad": "Belgium",
+  "kod": "+32"
+ },
+ {
+  "slug": "belize",
+  "ad": "Belize",
+  "kod": "+501"
+ },
+ {
+  "slug": "benin",
+  "ad": "Benin",
+  "kod": "+229"
+ },
+ {
+  "slug": "bhutane",
+  "ad": "Bhutan",
+  "kod": "+975"
+ },
+ {
+  "slug": "bolivia",
+  "ad": "Bolivia",
+  "kod": "+591"
+ },
+ {
+  "slug": "bih",
+  "ad": "Bosnia and Herzegovina",
+  "kod": "+387"
+ },
+ {
+  "slug": "botswana",
+  "ad": "Botswana",
+  "kod": "+267"
+ },
+ {
+  "slug": "brazil",
+  "ad": "Brazil",
+  "kod": "+55"
+ },
+ {
+  "slug": "bulgaria",
+  "ad": "Bulgaria",
+  "kod": "+359"
+ },
+ {
+  "slug": "burkinafaso",
+  "ad": "Burkina Faso",
+  "kod": "+226"
+ },
+ {
+  "slug": "burundi",
+  "ad": "Burundi",
+  "kod": "+257"
+ },
+ {
+  "slug": "cambodia",
+  "ad": "Cambodia",
+  "kod": "+855"
+ },
+ {
+  "slug": "cameroon",
+  "ad": "Cameroon",
+  "kod": "+237"
+ },
+ {
+  "slug": "canada",
+  "ad": "Canada",
+  "kod": "+1"
+ },
+ {
+  "slug": "capeverde",
+  "ad": "Cape Verde",
+  "kod": "+238"
+ },
+ {
+  "slug": "chad",
+  "ad": "Chad",
+  "kod": "+235"
+ },
+ {
+  "slug": "chile",
+  "ad": "Chile",
+  "kod": "+56"
+ },
+ {
+  "slug": "colombia",
+  "ad": "Colombia",
+  "kod": "+57"
+ },
+ {
+  "slug": "comoros",
+  "ad": "Comoros",
+  "kod": "+269"
+ },
+ {
+  "slug": "congo",
+  "ad": "Congo",
+  "kod": "+243"
+ },
+ {
+  "slug": "costarica",
+  "ad": "Costa Rica",
+  "kod": "+506"
+ },
+ {
+  "slug": "croatia",
+  "ad": "Croatia",
+  "kod": "+385"
+ },
+ {
+  "slug": "cyprus",
+  "ad": "Cyprus",
+  "kod": "+357"
+ },
+ {
+  "slug": "czech",
+  "ad": "Czechia",
+  "kod": "+420"
+ },
+ {
+  "slug": "denmark",
+  "ad": "Denmark",
+  "kod": "+45"
+ },
+ {
+  "slug": "djibouti",
+  "ad": "Djibouti",
+  "kod": "+253"
+ },
+ {
+  "slug": "dominicana",
+  "ad": "Dominican Republic",
+  "kod": "+1"
+ },
+ {
+  "slug": "easttimor",
+  "ad": "East Timor",
+  "kod": "+670"
+ },
+ {
+  "slug": "ecuador",
+  "ad": "Ecuador",
+  "kod": "+593"
+ },
+ {
+  "slug": "egypt",
+  "ad": "Egypt",
+  "kod": "+20"
+ },
+ {
+  "slug": "england",
+  "ad": "England",
+  "kod": "+44"
+ },
+ {
+  "slug": "equatorialguinea",
+  "ad": "Equatorial Guinea",
+  "kod": "+240"
+ },
+ {
+  "slug": "estonia",
+  "ad": "Estonia",
+  "kod": "+372"
+ },
+ {
+  "slug": "ethiopia",
+  "ad": "Ethiopia",
+  "kod": "+251"
+ },
+ {
+  "slug": "finland",
+  "ad": "Finland",
+  "kod": "+358"
+ },
+ {
+  "slug": "france",
+  "ad": "France",
+  "kod": "+33"
+ },
+ {
+  "slug": "frenchguiana",
+  "ad": "French Guiana",
+  "kod": "+594"
+ },
+ {
+  "slug": "gabon",
+  "ad": "Gabon",
+  "kod": "+241"
+ },
+ {
+  "slug": "gambia",
+  "ad": "Gambia",
+  "kod": "+220"
+ },
+ {
+  "slug": "georgia",
+  "ad": "Georgia",
+  "kod": "+995"
+ },
+ {
+  "slug": "germany",
+  "ad": "Germany",
+  "kod": "+49"
+ },
+ {
+  "slug": "ghana",
+  "ad": "Ghana",
+  "kod": "+233"
+ },
+ {
+  "slug": "greece",
+  "ad": "Greece",
+  "kod": "+30"
+ },
+ {
+  "slug": "guadeloupe",
+  "ad": "Guadeloupe",
+  "kod": "+590"
+ },
+ {
+  "slug": "guatemala",
+  "ad": "Guatemala",
+  "kod": "+502"
+ },
+ {
+  "slug": "guinea",
+  "ad": "Guinea",
+  "kod": "+224"
+ },
+ {
+  "slug": "guineabissau",
+  "ad": "Guinea-Bissau",
+  "kod": "+245"
+ },
+ {
+  "slug": "guyana",
+  "ad": "Guyana",
+  "kod": "+592"
+ },
+ {
+  "slug": "haiti",
+  "ad": "Haiti",
+  "kod": "+509"
+ },
+ {
+  "slug": "honduras",
+  "ad": "Honduras",
+  "kod": "+504"
+ },
+ {
+  "slug": "hongkong",
+  "ad": "Hong Kong",
+  "kod": "+852"
+ },
+ {
+  "slug": "hungary",
+  "ad": "Hungary",
+  "kod": "+36"
+ },
+ {
+  "slug": "india",
+  "ad": "India",
+  "kod": "+91"
+ },
+ {
+  "slug": "indonesia",
+  "ad": "Indonesia",
+  "kod": "+62"
+ },
+ {
+  "slug": "ireland",
+  "ad": "Ireland",
+  "kod": "+353"
+ },
+ {
+  "slug": "israel",
+  "ad": "Israel",
+  "kod": "+972"
+ },
+ {
+  "slug": "italy",
+  "ad": "Italy",
+  "kod": "+39"
+ },
+ {
+  "slug": "ivorycoast",
+  "ad": "Ivory Coast",
+  "kod": "+225"
+ },
+ {
+  "slug": "jamaica",
+  "ad": "Jamaica",
+  "kod": "+1"
+ },
+ {
+  "slug": "jordan",
+  "ad": "Jordan",
+  "kod": "+962"
+ },
+ {
+  "slug": "kazakhstan",
+  "ad": "Kazakhstan",
+  "kod": "+7"
+ },
+ {
+  "slug": "kenya",
+  "ad": "Kenya",
+  "kod": "+254"
+ },
+ {
+  "slug": "kuwait",
+  "ad": "Kuwait",
+  "kod": "+965"
+ },
+ {
+  "slug": "kyrgyzstan",
+  "ad": "Kyrgyzstan",
+  "kod": "+996"
+ },
+ {
+  "slug": "laos",
+  "ad": "Laos",
+  "kod": "+856"
+ },
+ {
+  "slug": "latvia",
+  "ad": "Latvia",
+  "kod": "+371"
+ },
+ {
+  "slug": "lesotho",
+  "ad": "Lesotho",
+  "kod": "+266"
+ },
+ {
+  "slug": "liberia",
+  "ad": "Liberia",
+  "kod": "+231"
+ },
+ {
+  "slug": "lithuania",
+  "ad": "Lithuania",
+  "kod": "+370"
+ },
+ {
+  "slug": "luxembourg",
+  "ad": "Luxembourg",
+  "kod": "+352"
+ },
+ {
+  "slug": "macau",
+  "ad": "Macau",
+  "kod": "+853"
+ },
+ {
+  "slug": "madagascar",
+  "ad": "Madagascar",
+  "kod": "+261"
+ },
+ {
+  "slug": "malawi",
+  "ad": "Malawi",
+  "kod": "+265"
+ },
+ {
+  "slug": "malaysia",
+  "ad": "Malaysia",
+  "kod": "+60"
+ },
+ {
+  "slug": "maldives",
+  "ad": "Maldives",
+  "kod": "+960"
+ },
+ {
+  "slug": "mauritania",
+  "ad": "Mauritania",
+  "kod": "+222"
+ },
+ {
+  "slug": "mauritius",
+  "ad": "Mauritius",
+  "kod": "+230"
+ },
+ {
+  "slug": "mexico",
+  "ad": "Mexico",
+  "kod": "+52"
+ },
+ {
+  "slug": "moldova",
+  "ad": "Moldova",
+  "kod": "+373"
+ },
+ {
+  "slug": "mongolia",
+  "ad": "Mongolia",
+  "kod": "+976"
+ },
+ {
+  "slug": "montenegro",
+  "ad": "Montenegro",
+  "kod": "+382"
+ },
+ {
+  "slug": "morocco",
+  "ad": "Morocco",
+  "kod": "+212"
+ },
+ {
+  "slug": "mozambique",
+  "ad": "Mozambique",
+  "kod": "+258"
+ },
+ {
+  "slug": "namibia",
+  "ad": "Namibia",
+  "kod": "+264"
+ },
+ {
+  "slug": "nepal",
+  "ad": "Nepal",
+  "kod": "+977"
+ },
+ {
+  "slug": "netherlands",
+  "ad": "Netherlands",
+  "kod": "+31"
+ },
+ {
+  "slug": "newcaledonia",
+  "ad": "New Caledonia",
+  "kod": "+687"
+ },
+ {
+  "slug": "nicaragua",
+  "ad": "Nicaragua",
+  "kod": "+505"
+ },
+ {
+  "slug": "nigeria",
+  "ad": "Nigeria",
+  "kod": "+234"
+ },
+ {
+  "slug": "northmacedonia",
+  "ad": "North Macedonia",
+  "kod": "+389"
+ },
+ {
+  "slug": "norway",
+  "ad": "Norway",
+  "kod": "+47"
+ },
+ {
+  "slug": "oman",
+  "ad": "Oman",
+  "kod": "+968"
+ },
+ {
+  "slug": "pakistan",
+  "ad": "Pakistan",
+  "kod": "+92"
+ },
+ {
+  "slug": "panama",
+  "ad": "Panama",
+  "kod": "+507"
+ },
+ {
+  "slug": "papuanewguinea",
+  "ad": "Papua New Guinea",
+  "kod": "+675"
+ },
+ {
+  "slug": "paraguay",
+  "ad": "Paraguay",
+  "kod": "+595"
+ },
+ {
+  "slug": "peru",
+  "ad": "Peru",
+  "kod": "+51"
+ },
+ {
+  "slug": "philippines",
+  "ad": "Philippines",
+  "kod": "+63"
+ },
+ {
+  "slug": "poland",
+  "ad": "Poland",
+  "kod": "+48"
+ },
+ {
+  "slug": "portugal",
+  "ad": "Portugal",
+  "kod": "+351"
+ },
+ {
+  "slug": "puertorico",
+  "ad": "Puertorico",
+  "kod": "+1"
+ },
+ {
+  "slug": "seychelles",
+  "ad": "Republic of Seychelles",
+  "kod": "+248"
+ },
+ {
+  "slug": "reunion",
+  "ad": "Reunion",
+  "kod": "+262"
+ },
+ {
+  "slug": "romania",
+  "ad": "Romania",
+  "kod": "+40"
+ },
+ {
+  "slug": "rwanda",
+  "ad": "Rwanda",
+  "kod": "+250"
+ },
+ {
+  "slug": "saintkittsandnevis",
+  "ad": "Saint Kitts and Nevis",
+  "kod": "+1869"
+ },
+ {
+  "slug": "saintlucia",
+  "ad": "Saint Lucia",
+  "kod": "+1758"
+ },
+ {
+  "slug": "saintvincentandgrenadines",
+  "ad": "Saint Vincent and the Grenadines",
+  "kod": "+1784"
+ },
+ {
+  "slug": "salvador",
+  "ad": "Salvador",
+  "kod": "+503"
+ },
+ {
+  "slug": "samoa",
+  "ad": "Samoa",
+  "kod": "+685"
+ },
+ {
+  "slug": "saudiarabia",
+  "ad": "Saudi Arabia",
+  "kod": "+966"
+ },
+ {
+  "slug": "senegal",
+  "ad": "Senegal",
+  "kod": "+221"
+ },
+ {
+  "slug": "serbia",
+  "ad": "Serbia",
+  "kod": "+381"
+ },
+ {
+  "slug": "sierraleone",
+  "ad": "Sierra Leone",
+  "kod": "+232"
+ },
+ {
+  "slug": "slovakia",
+  "ad": "Slovakia",
+  "kod": "+421"
+ },
+ {
+  "slug": "slovenia",
+  "ad": "Slovenia",
+  "kod": "+386"
+ },
+ {
+  "slug": "solomonislands",
+  "ad": "Solomon Islands",
+  "kod": "+677"
+ },
+ {
+  "slug": "southafrica",
+  "ad": "South Africa",
+  "kod": "+27"
+ },
+ {
+  "slug": "spain",
+  "ad": "Spain",
+  "kod": "+34"
+ },
+ {
+  "slug": "srilanka",
+  "ad": "Sri Lanka",
+  "kod": "+94"
+ },
+ {
+  "slug": "suriname",
+  "ad": "Suriname",
+  "kod": "+597"
+ },
+ {
+  "slug": "swaziland",
+  "ad": "Swaziland",
+  "kod": "+268"
+ },
+ {
+  "slug": "sweden",
+  "ad": "Sweden",
+  "kod": "+46"
+ },
+ {
+  "slug": "taiwan",
+  "ad": "Taiwan",
+  "kod": "+886"
+ },
+ {
+  "slug": "tajikistan",
+  "ad": "Tajikistan",
+  "kod": "+992"
+ },
+ {
+  "slug": "tanzania",
+  "ad": "Tanzania",
+  "kod": "+255"
+ },
+ {
+  "slug": "thailand",
+  "ad": "Thailand",
+  "kod": "+66"
+ },
+ {
+  "slug": "togo",
+  "ad": "Togo",
+  "kod": "+228"
+ },
+ {
+  "slug": "tit",
+  "ad": "Trinidad and Tobago",
+  "kod": "+1"
+ },
+ {
+  "slug": "tunisia",
+  "ad": "Tunisia",
+  "kod": "+216"
+ },
+ {
+  "slug": "turkmenistan",
+  "ad": "Turkmenistan",
+  "kod": "+993"
+ },
+ {
+  "slug": "usa",
+  "ad": "USA",
+  "kod": "+1"
+ },
+ {
+  "slug": "uganda",
+  "ad": "Uganda",
+  "kod": "+256"
+ },
+ {
+  "slug": "uruguay",
+  "ad": "Uruguay",
+  "kod": "+598"
+ },
+ {
+  "slug": "uzbekistan",
+  "ad": "Uzbekistan",
+  "kod": "+998"
+ },
+ {
+  "slug": "venezuela",
+  "ad": "Venezuela",
+  "kod": "+58"
+ },
+ {
+  "slug": "vietnam",
+  "ad": "Vietnam",
+  "kod": "+84"
+ },
+ {
+  "slug": "zambia",
+  "ad": "Zambia",
+  "kod": "+260"
+ }
+]
