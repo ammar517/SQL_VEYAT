@@ -1,21 +1,41 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""SQL VEYAT — GitHub güncelleme kontrolü (V2.200.0).
+"""SQL VEYAT — GitHub güncelleme kontrolü (V2.201.0).
 
 Açılışta repo sürümünü karşılaştırır; yeni sürüm varsa TR+EN "güncelle/kal"
 ekranı gösterir. Sadece yeni sürüm varsa sorar.
+
+V2.201.0: requests yoksa urllib yedeği (stdlib-only). Hata logu.
 """
 
 import json
 import os
 import subprocess
+import urllib.error
+import urllib.request
 
-import requests
+try:
+    import requests
+except ImportError:
+    requests = None
 
 REPO = "ammar517/SQL_VEYAT"
 API = f"https://api.github.com/repos/{REPO}/contents/version.py"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/version.py"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def _get(url, headers, timeout=8):
+    """GET — requests varsa onu, yoksa urllib."""
+    if requests:
+        r = requests.get(url, headers=headers, timeout=timeout)
+        return r.status_code, r.text
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", errors="replace")
 
 
 def _uzak_surum():
@@ -25,10 +45,9 @@ def _uzak_surum():
             h = {"User-Agent": "SQLVEYAT"}
             if tip == "api":
                 h["Accept"] = "application/vnd.github.raw"
-            r = requests.get(url, headers=h, timeout=8)
-            if r.status_code != 200:
+            kod, metin = _get(url, h)
+            if kod != 200:
                 continue
-            metin = r.text
             if tip == "api":
                 try:
                     import base64
@@ -53,7 +72,10 @@ def _surum_tuple(s):
 def kontrol(mevcut, dil, console):
     """Yeni sürüm varsa sor. Güncellenirse süreci yeniden başlatır."""
     uzak = _uzak_surum()
-    if not uzak or _surum_tuple(uzak) <= _surum_tuple(mevcut):
+    if not uzak:
+        # V2.201.0: uzak sürüm okunamadı — sessizce geç (ağ yok / rate limit)
+        return
+    if _surum_tuple(uzak) <= _surum_tuple(mevcut):
         return
     console.clear()
     if dil == "en":

@@ -106,7 +106,12 @@ _LAZY_MODULLER = {
     "foto_analiz": "PIL",
     "bagla": None,
     "oturum": None,
-    "guncelleme": "requests",
+    "guncelleme": None,
+    "sqli": None,
+    "hydra_modul": None,
+    "beef_modul": None,
+    "sherlock_modul": None,
+    "uzanti_modul": None,
 }
 _YUKLENEN = {}
 
@@ -162,6 +167,11 @@ foto_analiz = _Lazy("foto_analiz")
 bagla = _Lazy("bagla")
 oturum = _Lazy("oturum")
 guncelleme = _Lazy("guncelleme")
+sqli = _Lazy("sqli")
+hydra_modul = _Lazy("hydra_modul")
+beef_modul = _Lazy("beef_modul")
+sherlock_modul = _Lazy("sherlock_modul")
+uzanti_modul = _Lazy("uzanti_modul")
 codex_ai = _Lazy("codex_ai")
 doxbin_ai = _Lazy("doxbin_ai")
 yeni_moduller = _Lazy("yeni_moduller")
@@ -266,6 +276,11 @@ _MENU_OGELERI = [
     ("17", "📦", "menu.yeni",      "menu.yeni.desc",      "__yeni_moduller__"),
     ("18", "📲", "menu.otp",       "menu.otp.desc",       "__otp__"),
     ("19", "🔗", "menu.bagla",     "menu.bagla.desc",     "__bagla__"),
+    ("20", "💉", "menu.sqli",      "menu.sqli.desc",      "__sqli__"),
+    ("21", "🔓", "menu.hydra",     "menu.hydra.desc",     "__hydra__"),
+    ("22", "🕷️", "menu.beef",      "menu.beef.desc",      "__beef__"),
+    ("23", "🕵️", "menu.sherlock",  "menu.sherlock.desc",  "__sherlock__"),
+    ("24", "🌐", "menu.uzanti",    "menu.uzanti.desc",    "__uzanti__"),
     ("*", "🔑",  "menu.lisans",    "menu.lisans.desc",    "__lisans__"),
     ("0", "🚪",  "menu.exit",      "menu.exit.desc",      "__cikis__"),
 ]
@@ -909,11 +924,7 @@ def _dil_secimi():
     secim = console.input("\n[bold #ff1744]→[/] Seçim / Choice (1/2): ").strip()
     dil = "en" if secim == "2" else "tr"
     i18n.set_language(dil)
-    # V2.200.0: yeni sürüm varsa (seçilen dilde) sor
-    try:
-        guncelleme.kontrol(VER.VERSION, dil, console)
-    except Exception:
-        pass
+    return dil
 
 
 LOGO = [
@@ -1013,9 +1024,18 @@ def _boot_ekrani():
 
 
 def _dil_secimi_ve_animasyon():
-    """Geriye dönük ad: dil seçimi + boot ekranı."""
-    _dil_secimi()
+    """Geriye dönük ad: dil seçimi + boot ekranı.
+
+    V2.201.0: Güncelleme kontrolü boot'tan SONRAYA taşındı — eskiden
+    güncelleme ekranı boot ekranıyla siliniyordu, kullanıcı hiç görmüyordu.
+    """
+    dil = _dil_secimi()
     _boot_ekrani()
+    # V2.201.0: boot'tan sonra güncelleme sor (ekran silinmesin)
+    try:
+        guncelleme.kontrol(VER.VERSION, dil or "tr", console)
+    except Exception:
+        pass
 
 
 # ═══════════════════════ V1.670.0: 16 FARKLI HACK ANİMASYONU ═══════════════════════
@@ -1426,6 +1446,21 @@ def ekran1_ana_menu():
             return "DEVAM"
         elif eylem == "__bagla__":
             bagla.ekran(console)
+            return "DEVAM"
+        elif eylem == "__sqli__":
+            sqli.ekran(console)
+            return "DEVAM"
+        elif eylem == "__hydra__":
+            hydra_modul.ekran(console)
+            return "DEVAM"
+        elif eylem == "__beef__":
+            beef_modul.ekran(console)
+            return "DEVAM"
+        elif eylem == "__sherlock__":
+            sherlock_modul.ekran(console)
+            return "DEVAM"
+        elif eylem == "__uzanti__":
+            uzanti_modul.ekran(console)
             return "DEVAM"
         elif eylem == "__codex__":
             _modul_animasyonu_calistir(eylem)

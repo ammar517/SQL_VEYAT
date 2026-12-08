@@ -1,14 +1,30 @@
-# SQL VEYAT v2.200.0
+# SQL VEYAT v2.201.0
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
-**v2.200.0 — BÜYÜK GÜNCELLEME:** OTP (fake numara ile giriş), 2 yeni RAT, Telegram OSINT yerel veri,
-fotoğraf derin analiz, APK↔terminal "Bağla", GitHub otomatik güncelleme, `-s` oturum listesi, anonim log.
+**v2.201.0 — SQLi + OSINT:** Bağımsız SQL injection motoru (3 katmanlı), Hydra (şifre kırma), BeEF (XSS),
+Sherlock (OSINT), uzantı veritabanı, IDN domain desteği, güncelleme ekranı düzeltmesi.
 
 ---
 
 ## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.201.0 — SQLi + OSINT</span></h3>
+
+<span style="color:#00ff41">✔ **SQLi motoru**</span> — Bağımsız, stdlib-only, 3 katmanlı doğrulama (boolean + time + error), blind extraction, .onion Tor desteği.
+
+<span style="color:#00ff41">✔ **Hydra**</span> — Socket tabanlı brute-force (HTTP/SSH/FTP), kendi sözlüğü, pip yok.
+
+<span style="color:#00ff41">✔ **BeEF**</span> — XSS payload generator + hook linki, stdlib-only.
+
+<span style="color:#00ff41">✔ **Sherlock**</span> — Kullanıcı adı → 30+ site OSINT (urllib), paralel kontrol.
+
+<span style="color:#00ff41">✔ **Uzantı veritabanı**</span> — ccTLD/gTLD/.onion + yeni nesil uzantılar, ülke/kategori bilgisi.
+
+<span style="color:#00ff41">✔ **IDN domain**</span> — `örneksite.com` gibi Türkçe domain'ler artık kabul ediliyor.
+
+<span style="color:#00ff41">✔ **Güncelleme düzeltmesi**</span> — Güncelleme ekranı boot'tan sonra gösteriliyor (eskiden siliniyordu); urllib yedeği.
 
 <h3><span style="color:#ff1744">■ v2.200.0 — Büyük Güncelleme</span></h3>
 

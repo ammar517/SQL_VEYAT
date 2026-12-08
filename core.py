@@ -57,7 +57,8 @@ def normalize(target):
         host = t
         if re.match(r"^\d{1,3}(\.\d{1,3}){3}$", host):
             scheme = "http"
-        elif re.match(r"^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", host):
+        # V2.201.0: Unicode domain desteği (örneksite.com gibi IDN)
+        elif re.match(r"^[a-zA-Z0-9\u0080-\uffff.-]+\.[a-zA-Z]{2,}$", host):
             scheme = "https"
         else:
             raise ValueError(f"Geçersiz hedef: {target}")
