@@ -43,6 +43,18 @@ def _get(url, timeout=10):
         return 0, str(e)
 
 
+def _api_anahtari():
+    """THE-DARK API anahtarını state.json'dan oku."""
+    try:
+        import os
+        state_path = os.path.expanduser("~/the-dark/state.json")
+        with open(state_path, encoding="utf-8") as f:
+            state = json.load(f)
+            return state.get("key", "")
+    except Exception:
+        return ""
+
+
 def _post(url, data, timeout=30):
     """POST isteği."""
     try:
@@ -50,6 +62,10 @@ def _post(url, data, timeout=30):
                                      method="POST")
         req.add_header("Content-Type", "application/json")
         req.add_header("User-Agent", "SQLVEYAT/2.300.0")
+        # V2.300.0: API anahtarı ekle (401 hatası için)
+        key = _api_anahtari()
+        if key:
+            req.add_header("Authorization", f"Bearer {key}")
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.status, resp.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as e:

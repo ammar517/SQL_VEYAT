@@ -1,14 +1,22 @@
-# SQL VEYAT v2.201.0
+# SQL VEYAT v2.300.0
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
-**v2.201.0 — SQLi + OSINT:** Bağımsız SQL injection motoru (3 katmanlı), Hydra (şifre kırma), BeEF (XSS),
-Sherlock (OSINT), uzantı veritabanı, IDN domain desteği, güncelleme ekranı düzeltmesi.
+**v2.300.0 — THE-DARK AI:** Sansürsüz yerel AI sohbet (Qwen3), VEYAT-AI prompt kütüphanesi (kişilikli, çok dilli),
+THE-DARK köprüsü (sohbet + bellek), `td` komutu düzeltildi.
 
 ---
 
 ## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.300.0 — THE-DARK AI</span></h3>
+
+<span style="color:#00ff41">✔ **THE-DARK AI**</span> — Sansürsüz yerel AI sohbet (Qwen3-4B), köprü modülü (sohbet + bellek + model seçimi).
+
+<span style="color:#00ff41">✔ **VEYAT-AI prompt**</span> — Tamamen sansürsüz, kişilikli, 100+ dil desteği, kod yazabilen.
+
+<span style="color:#00ff41">✔ **td komutu**</span> — Artık sohbet.mjs kullanıyor (CLI yerine, daha güvenilir).
 
 <h3><span style="color:#ff1744">■ v2.201.0 — SQLi + OSINT</span></h3>
 
