@@ -112,6 +112,7 @@ _LAZY_MODULLER = {
     "beef_modul": None,
     "sherlock_modul": None,
     "uzanti_modul": None,
+    "thedark_modul": None,
 }
 _YUKLENEN = {}
 
@@ -172,6 +173,7 @@ hydra_modul = _Lazy("hydra_modul")
 beef_modul = _Lazy("beef_modul")
 sherlock_modul = _Lazy("sherlock_modul")
 uzanti_modul = _Lazy("uzanti_modul")
+thedark_modul = _Lazy("thedark_modul")
 codex_ai = _Lazy("codex_ai")
 doxbin_ai = _Lazy("doxbin_ai")
 yeni_moduller = _Lazy("yeni_moduller")
@@ -281,6 +283,7 @@ _MENU_OGELERI = [
     ("22", "🕷️", "menu.beef",      "menu.beef.desc",      "__beef__"),
     ("23", "🕵️", "menu.sherlock",  "menu.sherlock.desc",  "__sherlock__"),
     ("24", "🌐", "menu.uzanti",    "menu.uzanti.desc",    "__uzanti__"),
+    ("25", "🌑", "menu.thedark",   "menu.thedark.desc",   "__thedark__"),
     ("*", "🔑",  "menu.lisans",    "menu.lisans.desc",    "__lisans__"),
     ("0", "🚪",  "menu.exit",      "menu.exit.desc",      "__cikis__"),
 ]
@@ -1461,6 +1464,9 @@ def ekran1_ana_menu():
             return "DEVAM"
         elif eylem == "__uzanti__":
             uzanti_modul.ekran(console)
+            return "DEVAM"
+        elif eylem == "__thedark__":
+            thedark_modul.ekran(console)
             return "DEVAM"
         elif eylem == "__codex__":
             _modul_animasyonu_calistir(eylem)

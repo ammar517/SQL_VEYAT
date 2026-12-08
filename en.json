@@ -74,6 +74,8 @@
   "menu.sherlock.desc": "OSINT (username research)",
   "menu.uzanti": "TLDs",
   "menu.uzanti.desc": "Country/category TLD database",
+  "menu.thedark": "THE-DARK AI",
+  "menu.thedark.desc": "Uncensored local AI chat",
   "menu.bagla.desc": "Pair APK with terminal",
   "menu.lisans": "LICENSE / ADMIN",
   "menu.lisans.desc": "License + admin panel",
