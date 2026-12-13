@@ -39,6 +39,9 @@ KLON_DIZIN = os.path.join(LOG_DIR, "phishing_klon")  # V2.400.2: klon önbelleğ
 VARSAYILAN_PORT = 8080
 UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 16) SQLVEYAT/1.700"}
 
+# V2.400.9: Instagram için hazır gerçek klon
+IG_KLON_DOSYASI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "instagram_gercek_klon.html")
+
 
 def ayar_yukle():
     """Kayıtlı phishing özelleştirmelerini oku."""
@@ -266,7 +269,17 @@ def klon_al(url, onbellek_kullan=True):
     sonraki seferlerde internete gitmez.
 
     V2.400.3: SPA siteleri de klonlanır — JavaScript API istekleri yakalanır.
+    
+    V2.400.9: Instagram için hazır gerçek klon kullanılır.
     """
+    # V2.400.9: Instagram için hazır klonu kullan
+    if "instagram.com" in url and os.path.exists(IG_KLON_DOSYASI):
+        try:
+            with open(IG_KLON_DOSYASI, encoding="utf-8") as f:
+                return f.read()
+        except Exception:
+            pass
+    
     # V2.400.2: Önbellekten yükle (varsa)
     if onbellek_kullan:
         onbellek = klon_onbellek_yukle(url)
