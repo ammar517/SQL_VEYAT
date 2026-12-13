@@ -72,7 +72,7 @@ MARKA = {
         "ekstra": '<div class="ayrac">OR</div>'
                   '<div class="kucuk" style="text-align:center"><a href="#" style="color:#0095f6">Forgot password?</a></div>'
                   '<div style="border-top:1px solid #dbdbdb;margin:18px 0"></div>'
-                  '<div class="kucuk" style="text-align:center">Don\\'t have an account? <a href="#" style="color:#0095f6;font-weight:600">Sign up</a></div>',
+                  '<div class="kucuk" style="text-align:center">Don\'t have an account? <a href="#" style="color:#0095f6;font-weight:600">Sign up</a></div>',
     },
     "Facebook": {
         "tema": "#1877f2", "arka": "#f0f2f5", "kart": "#ffffff",
