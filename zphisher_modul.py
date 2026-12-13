@@ -310,6 +310,8 @@ def _harici_calistir(profil, console, marka_kodu="2"):
 
 def _klon_yonetimi(console):
     """V2.400.2: Kayıtlı klonları yönet (listele, sil, temizle)."""
+    from rich.panel import Panel
+    from rich import box
     while True:
         console.clear()
         klonlar = phishing.klon_onbellek_listesi()
@@ -358,7 +360,8 @@ def ekran_zphisher():
             "  [bold #ffe600][0][/]  GERİ\n"
         )
         console.print(Panel(metin, title="PHISHING — FORM YAKALAMA",
-                            box=box.DOUBLE, border_style="bold #ff1744", padding=(1, 2)))
+                            box=box.DOUBLE, border_style="bold #ff1744", padding=(1, 2),
+                            width=80))
         secim = console.input("\n[bold #ff1744]→[/] Seçim: ").strip()
         if secim == "0":
             return
