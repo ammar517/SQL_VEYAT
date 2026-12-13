@@ -1,13 +1,21 @@
-# SQL VEYAT v2.400.2
+# SQL VEYAT v2.400.3
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
-**v2.400.2 — Klon Önbellek Sistemi:** Phishing klonları artık ilk seferde indirilip diske kaydediliyor, sonraki seferlerde internete gitmeye gerek yok.
+**v2.400.3 — Gerçek Login Sayfaları:** Tüm siteler (Instagram, WhatsApp dahil) için gerçek login sayfaları kullanılıyor. Sahte şablonlar kaldırıldı.
 
 ---
 
 ## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.400.3 — Gerçek Login Sayfaları</span></h3>
+
+<span style="color:#00ff41">✔ **Gerçek klon**</span> — Instagram, WhatsApp dahil tüm siteler için gerçek login sayfaları kullanılıyor. Artık sahte/çizim şablonlar yok.
+
+<span style="color:#00ff41">✔ **SPA desteği**</span> — Instagram/WhatsApp gibi JavaScript ile render edilen siteler de klonlanıyor. API istekleri yakalanıp işleniyor.
+
+<span style="color:#00ff41">✔ **Önbellek**</span> — İlk seferde indirilen gerçek klon, sonraki seferlerde diskten yükleniyor.
 
 <h3><span style="color:#ff1744">■ v2.400.2 — Klon Önbellek Sistemi</span></h3>
 
