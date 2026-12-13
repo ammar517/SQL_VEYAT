@@ -1,21 +1,27 @@
-# SQL VEYAT v2.400.5
+# SQL VEYAT v2.400.6
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
-**v2.400.5 — Instagram Gerçekçi Şablon:** Instagram şablonu gerçek Instagram logosu (inline SVG) ve birebir tasarım ile güncellendi.
+**v2.400.6 — Bağımsız Klon:** Instagram/WhatsApp klonları artık harici JavaScript ve CSS kullanmıyor — bağımsız çalışıyor, API hatası yok.
 
 ---
 
 ## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.400.6 — Bağımsız Klon</span></h3>
+
+<span style="color:#00ff41">✔ **Harici JS/CSS temizliği**</span> — Klon alınan sayfalardan harici JavaScript ve CSS dosyaları kaldırılıyor. Artık API istekleri yapılmıyor, "sayfa ulaşılamıyor" hatası yok.
+
+<span style="color:#00ff41">✔ **Bağımsız çalışma**</span> — Instagram/WhatsApp klonları orijinal siteye bağımlı olmadan çalışıyor. Sadece HTML + inline JS + bizim form yakalayıcı.
+
+<span style="color:#00ff41">✔ **Form yakalama korunuyor**</span> — Inline JavaScript'ler (form oluşturma) korundu, sadece harici dosyalar kaldırıldı.
 
 <h3><span style="color:#ff1744">■ v2.400.5 — Instagram Gerçekçi Şablon</span></h3>
 
 <span style="color:#00ff41">✔ **Inline SVG logo**</span> — Instagram logosu artık Wikimedia'dan yüklenmiyor, doğrudan SVG olarak gömülü. Her yerde çalışır.
 
 <span style="color:#00ff41">✔ **Gerçekçi tasarım**</span> — Instagram'ın gerçek login sayfası birebir taklit ediliyor: "Log in" butonu, "Forgot password?" linki, "Sign up" bağlantısı.
-
-<span style="color:#00ff41">✔ **İngilizce varsayılan**</span> — Instagram global bir site olduğu için varsayılan dil İngilizce.
 
 <h3><span style="color:#ff1744">■ v2.400.4 — Instagram/WhatsApp Düzeltmesi</span></h3>
 

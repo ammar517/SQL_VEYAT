@@ -330,6 +330,19 @@ def klon_al(url, onbellek_kullan=True):
     sayfa = re.sub(r"<base[^>]*>", "", sayfa, flags=re.I)
     sayfa = _mutlaklastir(sayfa, taban)
 
+    # V2.400.6: SPA'lar için JavaScript'i temizle — sadece form yakalayıcı kalsın.
+    # Instagram/WhatsApp gibi siteler JS ile form oluşturuyor ama API istekleri
+    # yapıldığında hata veriyor. Çözüm: Harici JS'i kaldır, sadece inline script'ler kalsın.
+    # Böylece sayfa görünür, form JS ile oluşur, ama API istekleri yapılmaz.
+
+    # Harici script'leri kaldır (src= olan)
+    sayfa = re.sub(r'<script\b[^>]*\bsrc\s*=\s*["\'][^"\']+["\'][^>]*>\s*</script>',
+                   '', sayfa, flags=re.I)
+    # Harici CSS'i kaldır (link rel=stylesheet)
+    sayfa = re.sub(r'<link\b[^>]*\brel\s*=\s*["\']stylesheet["\'][^>]*>',
+                   '', sayfa, flags=re.I)
+    # Inline script'leri KORU (form oluşturma için gerekli olabilir)
+
     # V2.100.0: SPA'lar kök-uzunlukta mutlak yol kullanır (/static/...).
     # Bunlar bizde 404 oluyordu → mutlaklaştırıp orijinal siteye gönder.
     sayfa = re.sub(
