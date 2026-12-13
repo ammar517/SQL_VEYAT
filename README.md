@@ -1,14 +1,19 @@
-# SQL VEYAT v2.400.0
+# SQL VEYAT v2.400.1
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
-**v2.400.0 — Phishing Yaması:** Instagram, WhatsApp, X (Twitter), TikTok, Facebook, Google phishing modülleri düzeltildi.
-Klon alma hataları giderildi, marka şablonları iyileştirildi, HTTPS uyarısı açıklığa kavuşturuldu.
+**v2.400.1 — Phishing Yaması:** Instagram ve WhatsApp için SPA tespit sistemi eklendi. Klon alınamayan siteler artık otomatik olarak marka şablonuna düşüyor.
 
 ---
 
 ## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.400.1 — Phishing Yaması (SPA Düzeltmesi)</span></h3>
+
+<span style="color:#00ff41">✔ **SPA tespiti**</span> — Instagram, WhatsApp gibi JavaScript ile render edilen siteler tespit edilip otomatik olarak marka şablonuna düşülüyor. Artık "Üzgünüz, bu sayfaya ulaşılamıyor" hatası görünmeyecek.
+
+<span style="color:#00ff41">✔ **Instagram/WhatsApp**</span> — Bu iki site için klon yerine marka şablonu kullanılıyor (daha güvenilir).
 
 <h3><span style="color:#ff1744">■ v2.400.0 — Phishing Yaması</span></h3>
 

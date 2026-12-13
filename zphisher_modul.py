@@ -29,7 +29,7 @@ GOMULU_PORT = 8080
 # ZPhisher menü kodu: ana menüde site numarası (PTY ile beslenir)
 MARKALAR = {
     "1": ("Instagram", "https://www.instagram.com",
-          "https://www.instagram.com/accounts/login/", "/accounts/login/", "2"),
+          None, "/accounts/login/", "2"),  # SPA - klon çalışmıyor, şablon kullan
     "2": ("Facebook", "https://www.facebook.com",
           "https://www.facebook.com/login", "/login", "1"),
     "3": ("Google", "https://accounts.google.com",
@@ -39,7 +39,7 @@ MARKALAR = {
     "5": ("TikTok", "https://www.tiktok.com",
           "https://www.tiktok.com/login/phone-or-email", "/login/phone-or-email", "10"),
     "6": ("WhatsApp", "https://web.whatsapp.com",
-          "https://web.whatsapp.com/", "/", "34"),
+          None, "/", "34"),  # SPA - klon çalışmıyor, şablon kullan
 }
 
 

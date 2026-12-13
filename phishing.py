@@ -248,6 +248,22 @@ def klon_al(url):
         return None
     sayfa, taban = r.text, r.url
 
+    # V2.400.1: SPA tespiti — Instagram/WhatsApp gibi siteler JS ile render edilir.
+    # Klon alınan sayfa tarayıcıda çalışmaz, "sayfa ulaşılamıyor" hatası verir.
+    # SPA belirtileri: __NEXT_DATA__, window.__INITIAL_STATE__, React root, vb.
+    spa_isaretleri = [
+        r'__NEXT_DATA__',
+        r'window\.__INITIAL_STATE__',
+        r'<div id="root"></div>',
+        r'<div id="app"></div>',
+        r'data-reactroot',
+        r'comet\.igweb',  # Instagram Polaris
+    ]
+    for isaret in spa_isaretleri:
+        if re.search(isaret, sayfa, re.I):
+            # SPA tespit edildi — klon çalışmayacak, None döndür
+            return None
+
     # V2.200.0: gerçek favicon'u yakala → sekme ikonu orijinal görünür
     m = re.search(r'<link[^>]+rel=["\'](?:shortcut )?icon["\'][^>]+href=["\']([^"\']+)',
                   sayfa, re.I)

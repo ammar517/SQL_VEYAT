@@ -6,7 +6,7 @@ Sürümü buradan değiştir; banner, menü, lisans, ayarlar ve tüm modüller
 bu modülü okur. Hiçbir yerde hard-coded sürüm stringi bırakılmamalıdır.
 """
 
-VERSION = "2.400.0"
+VERSION = "2.400.1"
 VERSION_TAG = "V" + VERSION
 VERSION_BANNER = "SQL VEYAT v" + VERSION
 CODENAME = "THE-DARK AI"
