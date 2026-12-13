@@ -308,6 +308,32 @@ def _harici_calistir(profil, console, marka_kodu="2"):
     console.print("\n  [bold #ffe600]⏹ ZPhisher durduruldu.[/]")
 
 
+def _klon_yonetimi(console):
+    """V2.400.2: Kayıtlı klonları yönet (listele, sil, temizle)."""
+    while True:
+        console.clear()
+        klonlar = phishing.klon_onbellek_listesi()
+        klon_satirlari = "\n".join(f"    • {k}" for k in klonlar) if klonlar else "    ( Yok )"
+        metin = (
+            "[bold #ff1744]💾 KLON ÖNBELLEK YÖNETİMİ[/]\n\n"
+            f"  Kayıtlı klonlar: [bold]{len(klonlar)}[/]\n\n"
+            f"{klon_satirlari}\n\n"
+            "  [bold #ff1744][1][/]  Tümünü sil (yeniden indirilecek)\n"
+            "  [bold #ffe600][0][/]  GERİ\n"
+        )
+        console.print(Panel(metin, title="KLON ÖNBELLEK", box=box.DOUBLE,
+                            border_style="bold #ff1744", padding=(1, 2)))
+        secim = console.input("  → ").strip()
+        if secim == "0":
+            return
+        if secim == "1":
+            import shutil
+            if os.path.exists(phishing.KLON_DIZIN):
+                shutil.rmtree(phishing.KLON_DIZIN)
+                console.print("  [bold #00ff41]✔ Tüm klonlar silindi.[/]")
+            time.sleep(1)
+
+
 def ekran_zphisher():
     from rich.console import Console
     from rich.panel import Panel
@@ -328,6 +354,7 @@ def ekran_zphisher():
             "  [bold #ff1744][7][/]  🔧 Harici ZPhisher (zero-click)\n"
             "  [bold #ff1744][8][/]  🌐 Özel URL klonla\n"
             "  [bold #00e5ff][9][/]  🎛  Ayrıntılı Ayar (her detay)\n"
+            "  [bold #ffe600][C][/]  💾 Klon Önbellek Yönetimi\n"
             "  [bold #ffe600][0][/]  GERİ\n"
         )
         console.print(Panel(metin, title="PHISHING — FORM YAKALAMA",
@@ -346,6 +373,8 @@ def ekran_zphisher():
                 console.input("\n[bold #ffe600]Enter...[/]")
         elif secim == "9":
             _ayar_ekrani(console)
+        elif secim.upper() == "C":
+            _klon_yonetimi(console)
         elif secim == "7":
             console.print("\n  [bold #ffe600]Hangi marka için harici ZPhisher?[/]")
             for k, v in MARKALAR.items():

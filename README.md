@@ -1,13 +1,21 @@
-# SQL VEYAT v2.400.1
+# SQL VEYAT v2.400.2
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
-**v2.400.1 — Phishing Yaması:** Instagram ve WhatsApp için SPA tespit sistemi eklendi. Klon alınamayan siteler artık otomatik olarak marka şablonuna düşüyor.
+**v2.400.2 — Klon Önbellek Sistemi:** Phishing klonları artık ilk seferde indirilip diske kaydediliyor, sonraki seferlerde internete gitmeye gerek yok.
 
 ---
 
 ## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.400.2 — Klon Önbellek Sistemi</span></h3>
+
+<span style="color:#00ff41">✔ **Klon önbelleği**</span> — Phishing klonları ilk seferde indirilir, `~/.config/sql_veyat/phishing_klon/` dizinine kaydedilir. Sonraki seferlerde internete gitmez, kayıtlı klon kullanılır.
+
+<span style="color:#00ff41">✔ **Klon yönetimi menüsü**</span> — Phishing menüsünde `[C]` seçeneği ile kayıtlı klonlar listelenebilir ve silinebilir.
+
+<span style="color:#00ff41">✔ **Hızlı erişim**</span> — Aynı site için tekrar tekrar indirme yok; önbellekten anında yüklenir.
 
 <h3><span style="color:#ff1744">■ v2.400.1 — Phishing Yaması (SPA Düzeltmesi)</span></h3>
 
