@@ -577,15 +577,18 @@ class Yakalayici(BaseHTTPRequestHandler):
             self._gonder("ok", tip="text/plain")
             return
 
-        # V2.100.0: Klon sayfası her yola dönmez. Instagram/Facebook gibi SPA'lar
-        # ayrıca /api/graphql, /ajax/... istekleri atar; bunlara HTML dönünce
-        # sayfa "hata veriyordu". Ayrıca /favicon.ico gibi istekler de 404 değil
-        # 200 HTML alıyordu. Sadece sayfa isteklerinde klonu ver, gerisinde
-        # (klon varsa) orijinal siteye 302 yönlendir.
+        # V2.400.4: API/varlık istekleri — orijinal siteye 302 yerine boş JSON döndür.
+        # Instagram/WhatsApp gibi SPA'lar /api/graphql, /ajax/... istekleri atar.
+        # 302 ile orijinal siteye yönlendirmek tarayıcıda CORS hatası veriyordu.
+        # Çözüm: API isteklerine boş/uygun response döndür, sayfa çalışsın.
         if self.klon and not self._sayfa_istegi():
-            hedef = urljoin(self.klon_taban or "", self.path)
-            self.send_response(302)
-            self.send_header("Location", hedef)
+            yol = self.path.split("?")[0].lower()
+            # API/GraphQL istekleri → boş JSON
+            if any(x in yol for x in ["/api/", "/ajax/", "/graphql", "/client_metrics"]):
+                self._gonder("{}", tip="application/json")
+                return
+            # Diğer varlıklar (JS, CSS, img) → 204 No Content (boş)
+            self.send_response(204)
             self.send_header("Content-Length", "0")
             self.end_headers()
             return

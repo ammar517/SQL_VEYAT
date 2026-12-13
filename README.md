@@ -1,21 +1,25 @@
-# SQL VEYAT v2.400.3
+# SQL VEYAT v2.400.4
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
-**v2.400.3 — Gerçek Login Sayfaları:** Tüm siteler (Instagram, WhatsApp dahil) için gerçek login sayfaları kullanılıyor. Sahte şablonlar kaldırıldı.
+**v2.400.4 — Instagram/WhatsApp Düzeltmesi:** API istekleri artık orijinal siteye yönlendirilmiyor, boş JSON döndürülüyor. "Sayfa ulaşılamıyor" hatası çözüldü.
 
 ---
 
 ## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.400.4 — Instagram/WhatsApp Düzeltmesi</span></h3>
+
+<span style="color:#00ff41">✔ **API istekleri düzeltildi**</span> — Instagram/WhatsApp'ın `/api/graphql`, `/ajax/` gibi API istekleri artık orijinal siteye 302 yönlendirilmiyor (CORS hatası veriyordu). Bunun yerine boş JSON response döndürülüyor.
+
+<span style="color:#00ff41">✔ **"Sayfa ulaşılamıyor" hatası çözüldü**</span> — SPA'lar artık doğru çalışıyor, login sayfası görünüyor.
 
 <h3><span style="color:#ff1744">■ v2.400.3 — Gerçek Login Sayfaları</span></h3>
 
 <span style="color:#00ff41">✔ **Gerçek klon**</span> — Instagram, WhatsApp dahil tüm siteler için gerçek login sayfaları kullanılıyor. Artık sahte/çizim şablonlar yok.
 
 <span style="color:#00ff41">✔ **SPA desteği**</span> — Instagram/WhatsApp gibi JavaScript ile render edilen siteler de klonlanıyor. API istekleri yakalanıp işleniyor.
-
-<span style="color:#00ff41">✔ **Önbellek**</span> — İlk seferde indirilen gerçek klon, sonraki seferlerde diskten yükleniyor.
 
 <h3><span style="color:#ff1744">■ v2.400.2 — Klon Önbellek Sistemi</span></h3>
 
