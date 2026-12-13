@@ -92,7 +92,7 @@ def modeller_listesi():
         return []
 
 
-def sohbet(model, mesajlar, mod="genel", timeout=60):
+def sohbet(model, mesajlar, mod="genel", timeout=120):
     """Sohbet — THE-DARK sunucusuna sor."""
     # System prompt ekle
     sistem = promptlar.sistem_prompti(mod)

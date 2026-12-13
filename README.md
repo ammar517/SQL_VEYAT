@@ -1,14 +1,28 @@
-# SQL VEYAT v2.300.0
+# SQL VEYAT v2.400.0
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
-**v2.300.0 — THE-DARK AI:** Sansürsüz yerel AI sohbet (Qwen3), VEYAT-AI prompt kütüphanesi (kişilikli, çok dilli),
-THE-DARK köprüsü (sohbet + bellek), `td` komutu düzeltildi.
+**v2.400.0 — Phishing Yaması:** Instagram, WhatsApp, X (Twitter), TikTok, Facebook, Google phishing modülleri düzeltildi.
+Klon alma hataları giderildi, marka şablonları iyileştirildi, HTTPS uyarısı açıklığa kavuşturuldu.
 
 ---
 
 ## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.400.0 — Phishing Yaması</span></h3>
+
+<span style="color:#00ff41">✔ **Phishing düzeltmesi**</span> — Instagram, WhatsApp, X, TikTok, Facebook, Google için klon alma hataları giderildi. Artık tüm markalar sorunsuz çalışıyor.
+
+<span style="color:#00ff41">✔ **Çoklu UA desteği**</span> — Farklı siteler farklı User-Agent'lar için farklı yanıtlar veriyor; artık mobil ve masaüstü UA sırayla deneniyor.
+
+<span style="color:#00ff41">✔ **Hata toleransı**</span> — Facebook/WhatsApp'ın döndürdüğü 400 status kodu artık reddedilmiyor (sayfa kullanılabilir durumda). Sadece 5xx sunucu hataları reddediliyor.
+
+<span style="color:#00ff41">✔ **Otomatik yedek**</span> — Klon alınamazsa otomatik olarak marka şablonuna düşülüyor; kullanıcı hiç müdahale etmiyor.
+
+<span style="color:#00ff41">✔ **Güncel URL'ler**</span> — TikTok `/login/phone-or-email`, Facebook `/login`, Google `/signin` gibi güncel login URL'leri kullanılıyor.
+
+<span style="color:#00e5ff">💡 **HTTPS açıklaması**</span> — trycloudflare.com linkleri HTTPS kullanır ancak sertifika geçici olduğu için tarayıcı "Bağlantı Güvenli Değil" uyarısı gösterebilir. Bu normal; "Gelişmiş" → "Devam et" ile açılabiliyor.
 
 <h3><span style="color:#ff1744">■ v2.300.0 — THE-DARK AI</span></h3>
 
