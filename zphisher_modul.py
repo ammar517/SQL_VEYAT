@@ -29,7 +29,7 @@ GOMULU_PORT = 8080
 # ZPhisher menü kodu: ana menüde site numarası (PTY ile beslenir)
 MARKALAR = {
     "1": ("Instagram", "https://www.instagram.com",
-          None, "/accounts/login/", "2"),  # V2.400.7: Klon yerine marka şablonu (daha güvenilir)
+          "https://www.instagram.com/accounts/login/", "/accounts/login/", "2"),  # V2.400.10: Gerçek klon kullanılacak
     "2": ("Facebook", "https://www.facebook.com",
           "https://www.facebook.com/login", "/login", "1"),
     "3": ("Google", "https://accounts.google.com",
