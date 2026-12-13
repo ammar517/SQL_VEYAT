@@ -1,13 +1,21 @@
-# SQL VEYAT v2.400.4
+# SQL VEYAT v2.400.5
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
-**v2.400.4 — Instagram/WhatsApp Düzeltmesi:** API istekleri artık orijinal siteye yönlendirilmiyor, boş JSON döndürülüyor. "Sayfa ulaşılamıyor" hatası çözüldü.
+**v2.400.5 — Instagram Gerçekçi Şablon:** Instagram şablonu gerçek Instagram logosu (inline SVG) ve birebir tasarım ile güncellendi.
 
 ---
 
 ## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.400.5 — Instagram Gerçekçi Şablon</span></h3>
+
+<span style="color:#00ff41">✔ **Inline SVG logo**</span> — Instagram logosu artık Wikimedia'dan yüklenmiyor, doğrudan SVG olarak gömülü. Her yerde çalışır.
+
+<span style="color:#00ff41">✔ **Gerçekçi tasarım**</span> — Instagram'ın gerçek login sayfası birebir taklit ediliyor: "Log in" butonu, "Forgot password?" linki, "Sign up" bağlantısı.
+
+<span style="color:#00ff41">✔ **İngilizce varsayılan**</span> — Instagram global bir site olduğu için varsayılan dil İngilizce.
 
 <h3><span style="color:#ff1744">■ v2.400.4 — Instagram/WhatsApp Düzeltmesi</span></h3>
 
