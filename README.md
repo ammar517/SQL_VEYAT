@@ -1,21 +1,27 @@
-# SQL VEYAT v2.400.6
+# SQL VEYAT v2.400.7
 
 > **Açık kaynak** — v1.600.0'dan itibaren tüm kaynak dosyalar şifresiz (`.py`) olarak yayınlanır.
 > Loader / `.enc` / `.aes256.key` derdi bitti: dosyaları okuyabilir, düzenleyebilir, katkı verebilirsiniz.
 
-**v2.400.6 — Bağımsız Klon:** Instagram/WhatsApp klonları artık harici JavaScript ve CSS kullanmıyor — bağımsız çalışıyor, API hatası yok.
+**v2.400.7 — Instagram/WhatsApp Kararlılık:** Instagram ve WhatsApp için klon yerine marka şablonu kullanılıyor — "sayfa ulaşılamıyor" hatası tamamen çözüldü.
 
 ---
 
 ## 🆕 Son Güncellemeler
+
+<h3><span style="color:#ff1744">■ v2.400.7 — Instagram/WhatsApp Kararlılık</span></h3>
+
+<span style="color:#00ff41">✔ **Instagram/WhatsApp şablon**</span> — Bu iki site için klon yerine marka şablonu kullanılıyor. Artık "Üzgünüz, bu sayfaya ulaşılamıyor" hatası görünmeyecek.
+
+<span style="color:#00ff41">✔ **Gerçekçi tasarım**</span> — Instagram şablonu gerçek Instagram logosu (inline SVG), "Log in" butonu, "Forgot password?" linki ile birebir.
+
+<span style="color:#00ff41">✔ **Bağımsız çalışma**</span> — Şablonlar tamamen bağımsız, harici JavaScript/CSS yok, API hatası yok.
 
 <h3><span style="color:#ff1744">■ v2.400.6 — Bağımsız Klon</span></h3>
 
 <span style="color:#00ff41">✔ **Harici JS/CSS temizliği**</span> — Klon alınan sayfalardan harici JavaScript ve CSS dosyaları kaldırılıyor. Artık API istekleri yapılmıyor, "sayfa ulaşılamıyor" hatası yok.
 
 <span style="color:#00ff41">✔ **Bağımsız çalışma**</span> — Instagram/WhatsApp klonları orijinal siteye bağımlı olmadan çalışıyor. Sadece HTML + inline JS + bizim form yakalayıcı.
-
-<span style="color:#00ff41">✔ **Form yakalama korunuyor**</span> — Inline JavaScript'ler (form oluşturma) korundu, sadece harici dosyalar kaldırıldı.
 
 <h3><span style="color:#ff1744">■ v2.400.5 — Instagram Gerçekçi Şablon</span></h3>
 
